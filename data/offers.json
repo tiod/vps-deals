@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-14T07:30:13+00:00",
+  "generated_at": "2026-12-15T09:46:05+00:00",
   "site": {
     "brand": "vpsvector",
     "niche": "VPS hosting deals",
     "locale": "en-US",
-    "domain": "https://vpsvector.com"
+    "domain": "https://vpsvector.com",
+    "mitgo_verification": "90713fbc-75e9-4e6b-922f-82dcb1188335"
   },
   "offers": [
     {
@@ -13,7 +14,7 @@
       "title": "IONOS VPS Hosting (Virtual Private Servers)",
       "offer_url": "https://www.ionos.com/servers/cheap-vps",
       "source_url": "https://www.ionos.com/servers/cheap-vps",
-      "fetched_at": "2026-12-14T07:30:13+00:00",
+      "fetched_at": "2026-12-15T09:46:05+00:00",
       "status": "active",
       "price": "100",
       "currency": "USD",
@@ -25,7 +26,7 @@
       "title": "OVHcloud VPS",
       "offer_url": "https://www.ovhcloud.com/en/vps/",
       "source_url": "https://www.ovhcloud.com/en/vps/",
-      "fetched_at": "2026-12-14T07:30:13+00:00",
+      "fetched_at": "2026-12-15T09:46:05+00:00",
       "status": "active",
       "price": "4.54",
       "currency": "USD",
@@ -37,7 +38,7 @@
       "title": "Hetzner Affordable Cloud Hosting Services",
       "offer_url": "https://www.hetzner.com/cloud/",
       "source_url": "https://www.hetzner.com/cloud/",
-      "fetched_at": "2026-12-14T07:30:13+00:00",
+      "fetched_at": "2026-12-15T09:46:05+00:00",
       "status": "active",
       "price": "86.70",
       "currency": "EUR",
@@ -49,7 +50,7 @@
       "title": "ScalaHosting MANAGED CLOUD HOSTING",
       "offer_url": "https://www.scalahosting.com/vps-hosting.html",
       "source_url": "https://www.scalahosting.com/vps-hosting.html",
-      "fetched_at": "2026-12-14T07:30:13+00:00",
+      "fetched_at": "2026-12-15T09:46:05+00:00",
       "status": "active",
       "price": "23.96",
       "currency": "USD",
@@ -62,7 +63,7 @@
       "title": "AWS Lightsail Amazon Lightsail pricing",
       "offer_url": "https://aws.amazon.com/lightsail/pricing/",
       "source_url": "https://aws.amazon.com/lightsail/pricing/",
-      "fetched_at": "2026-12-14T07:30:13+00:00",
+      "fetched_at": "2026-12-15T09:46:05+00:00",
       "status": "active",
       "price": "5",
       "currency": "USD"
@@ -73,7 +74,7 @@
       "title": "Atlantic.Net High-Performance Cloud VPS Hosting with Full Root Control",
       "offer_url": "https://www.atlantic.net/vps-hosting/",
       "source_url": "https://www.atlantic.net/vps-hosting/",
-      "fetched_at": "2026-12-14T07:30:13+00:00",
+      "fetched_at": "2026-12-15T09:46:05+00:00",
       "status": "active",
       "price": "163.0",
       "currency": "USD",
@@ -85,7 +86,7 @@
       "title": "Alibaba Cloud ECS Elastic Compute Service (ECS): Elastic & Secure Cloud Servers - Alibaba Cloud",
       "offer_url": "https://www.alibabacloud.com/product/ecs",
       "source_url": "https://www.alibabacloud.com/product/ecs",
-      "fetched_at": "2026-12-14T07:30:13+00:00",
+      "fetched_at": "2026-12-15T09:46:05+00:00",
       "status": "active",
       "price": "9.9",
       "currency": "USD",
