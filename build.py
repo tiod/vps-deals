@@ -375,6 +375,9 @@ def write_bytes(path: Path, content: bytes) -> None:
 
 def main() -> int:
     site, configured_providers = parse_config(CONFIG_PATH)
+    mitgo_verification = site.get("mitgo_verification", "")
+    if mitgo_verification and not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", mitgo_verification):
+        raise ValueError("Invalid Mitgo site verification marker")
     data = json.loads(DATA_PATH.read_text(encoding="utf-8")) if DATA_PATH.exists() else {"offers": [], "generated_at": ""}
     offers: list[dict] = data.get("offers", [])
     offers.sort(key=lambda o: (is_expired(o), str(o.get("provider", ""))))
@@ -424,7 +427,14 @@ def main() -> int:
         providers=str(len(provider_names)),
     )
     item_links = [(str(offer.get("title")), canonical(base_url, detail_paths[idx])) for idx, offer in enumerate(offers)]
-    write(SITE_DIR / "index.html", layout(site, index_title, index_desc, index_body, index_url, index_og, [item_list_json_ld(item_links)], disclosure))
+    index_html = layout(site, index_title, index_desc, index_body, index_url, index_og, [item_list_json_ld(item_links)], disclosure)
+    if mitgo_verification:
+        index_html = index_html.replace(
+            "<head>\n",
+            f'<head>\n  <meta name="mitgo-verification" content="{mitgo_verification}">\n',
+            1,
+        )
+    write(SITE_DIR / "index.html", index_html)
 
     # ------------------------------------------------------------- provider
     provider_groups: dict[str, list[tuple[int, dict]]] = {provider.name: [] for provider in configured_providers}
