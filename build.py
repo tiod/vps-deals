@@ -378,6 +378,9 @@ def main() -> int:
     mitgo_verification = site.get("mitgo_verification", "")
     if mitgo_verification and not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", mitgo_verification):
         raise ValueError("Invalid Mitgo site verification marker")
+    commission_factory_verification = site.get("commission_factory_verification", "")
+    if commission_factory_verification and not re.fullmatch(r"[0-9A-Za-z_-]{32}", commission_factory_verification):
+        raise ValueError("Invalid Commission Factory site verification marker")
     data = json.loads(DATA_PATH.read_text(encoding="utf-8")) if DATA_PATH.exists() else {"offers": [], "generated_at": ""}
     offers: list[dict] = data.get("offers", [])
     offers.sort(key=lambda o: (is_expired(o), str(o.get("provider", ""))))
@@ -428,12 +431,16 @@ def main() -> int:
     )
     item_links = [(str(offer.get("title")), canonical(base_url, detail_paths[idx])) for idx, offer in enumerate(offers)]
     index_html = layout(site, index_title, index_desc, index_body, index_url, index_og, [item_list_json_ld(item_links)], disclosure)
-    if mitgo_verification:
-        index_html = index_html.replace(
-            "<head>\n",
-            f'<head>\n  <meta name="mitgo-verification" content="{mitgo_verification}">\n',
-            1,
-        )
+    verification_tags = (
+        ("mitgo-verification", mitgo_verification),
+        ("commission-factory-verification", commission_factory_verification),
+    )
+    head_extra = "".join(
+        f'  <meta name="{name}" content="{value}">\n'
+        for name, value in verification_tags if value
+    )
+    if head_extra:
+        index_html = index_html.replace("<head>\n", "<head>\n" + head_extra, 1)
     write(SITE_DIR / "index.html", index_html)
 
     # ------------------------------------------------------------- provider
