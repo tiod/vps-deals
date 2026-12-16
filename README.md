@@ -1,17 +1,6 @@
-# vps-deals promo radar
+# VPSVector
 
-**Brand:** vps-deals
-**Niche:** VPS hosting deals
-**Locale:** en-US
-**Site address:** `https://vps-deals.pages.dev` — configured in `.ilang/site.ilang`. Not live yet: it goes live once this repository is connected to Cloudflare Pages. Do not treat the URL as reachable before that.
-
-A zero-server static deals site. Every price, date, and source URL on the site is read from a
-provider's own public page. Nothing is estimated, invented, or back-filled.
-
-## What this repository is
-
-A public, continuously-updated record of publicly listed VPS offers. Each automated commit is a
-timestamped update: it shows the site is alive and gives the domain an operating history.
+The [homepage](https://vpsvector.com/) lists the lowest tracked monthly rate for each featured provider. The [comparison page](https://vpsvector.com/compare) includes other plans and filters for memory, IPv4 and annual commitments.
 
 ## How it works
 
@@ -41,22 +30,26 @@ Python standard library only.
 
 Read from `.ilang/site.ilang` — that file, not this list, is the source of truth:
 
-IONOS, OVHcloud, Hetzner, ScalaHosting, AWS Lightsail, Atlantic.Net, Alibaba Cloud ECS.
+IONOS, OVHcloud, Hetzner, ScalaHosting, AWS Lightsail, Atlantic.Net and Alibaba Cloud Simple Application Server appear on the homepage. DigitalOcean is listed in COMPARISON_ONLY.
+
+The scraper checks named tariffs and preserves the last successful snapshot when a page changes or a provider is unavailable. Review changes against the official sources before updating an affected record. Keep original currencies and payment terms. The dated EUR/USD quote is used only to sort and annotate euro prices.
 
 ## Local run
 
 ```bash
 python scraper.py
 python build.py
+python test_site.py
+python preview.py
 ```
 
-Open `site/index.html` after the build.
+Open http://127.0.0.1:8000/ for local extensionless paths and redirects.
 
 ## Changing the site
 
 Edit `.ilang/site.ilang`, not the code. Brand, niche, locale, domain, and the provider list are all
 read from that file by both scripts. Add or remove a provider line, rerun the two commands, and the
-generated site changes. Provider line format:
+generated site changes. A new provider needs a tariff parser in plans.py and a provider guide in templates/guides.json. Provider line format:
 
 ```
 Name | homepage | offer page / sitemap / feed | affiliate link (blank = use the plain official URL)
@@ -71,14 +64,7 @@ not enabled in this first version.
 
 ## Cloudflare Pages
 
-Connect the repository with:
-
-- Build command: `python build.py`
-- Output directory: `site`
-
-The free `pages.dev` subdomain is fine for cold start, but it does not build domain age for an owned
-asset. Registering and binding a real domain early lets canonical URLs, sitemaps, and search history
-accrue to your own domain instead of Cloudflare's shared subdomain.
+The production branch is master. Keep the existing build command `python build.py` and output directory `site/`. Preserve verification tags from .ilang/site.ilang and the exact routes in site/_redirects. Verify the public Pages URL and the production site after release.
 
 ## Monetization
 
@@ -86,7 +72,7 @@ Only official affiliate programs with public terms (CJ, ShareASale, Impact and s
 affiliate link in the fourth field of a provider line in `.ilang/site.ilang`; leave it blank until
 you are approved and the site falls back to the provider's plain public URL.
 
-Outbound links are marked `rel="sponsored nofollow noopener"`. When at least one affiliate link is
+Affiliate links are marked `rel="sponsored nofollow noopener"`. When at least one affiliate link is
 present, `build.py` renders the disclosure text from the `AFFILIATE` section of `.ilang/site.ilang`
 into every page footer. No affiliate link, no disclosure — the site does not claim a commission it
 cannot earn.

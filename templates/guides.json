@@ -1,0 +1,51 @@
+{
+  "aws-lightsail": {
+    "summary": "Choose between IPv6-only and public IPv4 bundles for a Linux server.",
+    "question": "Which address type do you need?",
+    "guide": "An IPv6-only server works for a private worker that talks to IPv6 services. For a public site, check whether visitors, monitoring tools and third-party APIs can reach it. Pick a public IPv4 bundle if they cannot.",
+    "billing": "Lightsail bundles include a transfer allowance. Check the region before choosing a plan because AWS halves the listed allowance in some locations.",
+    "deal": "The smallest Linux bundles have the same CPU count, SSD size and transfer allowance. Paying for the public IPv4 bundle changes connectivity. The next memory tier also increases storage and transfer."
+  },
+  "alibaba-cloud": {
+    "summary": "Check the Hong Kong Linux package and distinguish Simple Application Server from ECS.",
+    "question": "Is this an ECS instance?",
+    "guide": "This is a Simple Application Server (SAS) bundle. If you need a specific Elastic Compute Service instance family, price its compute, disk and network separately on the ECS product page.",
+    "billing": "The monthly bundle uses the Hong Kong region. A one-time annual offer on the product page covers a different configuration and region. Check the order period before comparing totals.",
+    "deal": "This Linux bundle has a 200 Mbps peak rate. Alibaba lists no fixed traffic allowance or traffic charge for this SKU. The peak rate describes speed and does not guarantee sustained throughput."
+  },
+  "atlantic-net": {
+    "summary": "Compare Linux on-demand billing with longer commitments and Windows pricing.",
+    "question": "Which column in the price list applies?",
+    "guide": "Select General Purpose and check the Linux column for the G3 server. Atlantic.Net also lists memory-optimized and storage-optimized machines on the same page. Those plans have different resource allocations.",
+    "billing": "Use the on-demand price for a short project. For a longer deployment, compare the one-year and three-year rates against how long you expect to keep the server. Windows has a separate price column.",
+    "deal": "The row shows the Linux on-demand monthly price. The tariff also lists an hourly rate for shorter runs. A dedicated IPv4 address is included. Backups and control panel licenses can increase the bill."
+  },
+  "hetzner": {
+    "summary": "Check how a Helsinki cloud server’s location, primary IP and VAT affect the bill.",
+    "question": "Why does the location matter?",
+    "guide": "The CPX02 price here uses HEL1 in Helsinki. Compare it with the data center closest to your users. The same server family can carry different prices and transfer allowances across regions.",
+    "billing": "Hetzner bills for the life of the server up to a monthly cap. Delete the instance when you finish using it. The listed euro price excludes VAT and uses the public IPv4 option.",
+    "deal": "This is an AMD shared CPU plan with NVMe storage. Select HEL1 and keep IPv4 enabled when checking the quoted price. Confirm capacity in the console before planning a migration."
+  },
+  "ionos": {
+    "summary": "Review the VPS S+ monthly terms, traffic policy and included IP address.",
+    "question": "What does unlimited traffic cover?",
+    "guide": "IONOS lists unlimited transfer with an external connection of up to 1 Gbps. Transfer volume and port speed answer different questions. Check the port speed if you expect many simultaneous downloads.",
+    "billing": "The S+ offer allows cancellation at any time and includes one IPv4 address. Budget separately for extra IPv4 addresses, optional backup storage or a paid control panel.",
+    "deal": "The S+ entry tier pairs a single vCore with NVMe storage. If sustained CPU use is your main constraint, compare the next CPU tier before adding optional services."
+  },
+  "ovhcloud": {
+    "summary": "Review the US VPS range, public network limits and backup coverage.",
+    "question": "What protection comes with the server?",
+    "guide": "The entry plan lists a weekly backup. If you need older versions or longer retention, arrange an additional backup before you put the server into service.",
+    "billing": "The US site advertises a starting price. Check the region, order duration and final amount in the configurator. A dedicated IPv4 address is included.",
+    "deal": "Use the current VPS-1 specifications when comparing offers. OVHcloud has reused model numbers across generations. Unlimited traffic on this plan still has a 500 Mbps public port limit."
+  },
+  "scalahosting": {
+    "summary": "Compare annual introductory pricing with monthly billing for managed cloud hosting.",
+    "question": "How much will the second year cost?",
+    "guide": "The annual offer shows a monthly equivalent. Multiply the renewal rate by twelve for the following year. Compare that amount with the monthly plan if your project may end before the first year is up.",
+    "billing": "Build #1 includes management, offsite backups and a dedicated IP. The plan card does not identify the IP version. Confirm IPv4 with ScalaHosting before ordering if your application requires it.",
+    "deal": "Both rows refer to the same managed server configuration. The first-year rate requires a twelve-month purchase. Use the monthly row to compare a one-month trial without the annual commitment."
+  }
+}
