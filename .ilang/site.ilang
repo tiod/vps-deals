@@ -1,7 +1,7 @@
 ILANG
 [TYPE:config][PROJECT:vps-deals][LANG:zh]
 
-::STATE{@SITE, brand:vpsvector, niche:VPS hosting deals, locale:en-US, domain:https://vpsvector.com, mitgo_verification:90713fbc-75e9-4e6b-922f-82dcb1188335}
+::STATE{@SITE, brand:vpsvector, niche:VPS hosting deals, locale:en-US, domain:https://vpsvector.com, mitgo_verification:90713fbc-75e9-4e6b-922f-82dcb1188335, commission_factory_verification:a009ba2666e44163b21c45afcaa36ed8}
 
 ::MODULE{PROVIDERS|title:抓哪几家 这里改了站就变}
   IONOS | https://www.ionos.com | https://www.ionos.com/servers/cheap-vps |
