@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T21:53:35+00:00",
+  "generated_at": "2026-12-18T04:36:25+00:00",
   "offers": [
     {
       "slug": "ionos",
@@ -18,7 +18,7 @@
       "provider_homepage": "https://www.ionos.com",
       "source_url": "https://www.ionos.com/servers/vps",
       "offer_url": "https://www.ionos.com/servers/vps",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "6.00",
       "title": "IONOS VPS S+ (1 mo)",
       "status": "active"
@@ -40,7 +40,7 @@
       "provider_homepage": "https://www.ovhcloud.com",
       "source_url": "https://us.ovhcloud.com/vps/",
       "offer_url": "https://us.ovhcloud.com/vps/",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "4.54",
       "title": "OVHcloud VPS-1 · US (1 mo)",
       "status": "active"
@@ -62,7 +62,7 @@
       "provider_homepage": "https://www.hetzner.com",
       "source_url": "https://www.hetzner.com/cloud/regular-performance/",
       "offer_url": "https://www.hetzner.com/cloud/regular-performance/",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "5.49",
       "title": "Hetzner CPX02 · Helsinki (1 mo)",
       "status": "active"
@@ -86,7 +86,7 @@
       "provider_homepage": "https://www.scalahosting.com",
       "source_url": "https://www.scalahosting.com/managed-cloud-hosting.html",
       "offer_url": "https://www.scalahosting.com/managed-cloud-hosting.html",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "23.96",
       "title": "ScalaHosting Managed Build #1 (12 mo)",
       "status": "active"
@@ -108,7 +108,7 @@
       "provider_homepage": "https://www.scalahosting.com",
       "source_url": "https://www.scalahosting.com/managed-cloud-hosting.html",
       "offer_url": "https://www.scalahosting.com/managed-cloud-hosting.html",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "54.95",
       "title": "ScalaHosting Managed Build #1 (1 mo)",
       "status": "active"
@@ -130,7 +130,7 @@
       "provider_homepage": "https://aws.amazon.com",
       "source_url": "https://aws.amazon.com/lightsail/pricing/",
       "offer_url": "https://aws.amazon.com/lightsail/pricing/",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "3.50",
       "title": "AWS Lightsail Linux · IPv6 (1 mo)",
       "status": "active"
@@ -152,7 +152,7 @@
       "provider_homepage": "https://aws.amazon.com",
       "source_url": "https://aws.amazon.com/lightsail/pricing/",
       "offer_url": "https://aws.amazon.com/lightsail/pricing/",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "5.00",
       "title": "AWS Lightsail Linux · 512 MB (1 mo)",
       "status": "active"
@@ -174,7 +174,7 @@
       "provider_homepage": "https://aws.amazon.com",
       "source_url": "https://aws.amazon.com/lightsail/pricing/",
       "offer_url": "https://aws.amazon.com/lightsail/pricing/",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "7.00",
       "title": "AWS Lightsail Linux · 1 GB (1 mo)",
       "status": "active"
@@ -196,7 +196,7 @@
       "provider_homepage": "https://www.atlantic.net",
       "source_url": "https://www.atlantic.net/vps-hosting/",
       "offer_url": "https://www.atlantic.net/vps-hosting/",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "10.00",
       "title": "Atlantic.Net G3.2GB · Linux (1 mo)",
       "status": "active"
@@ -219,7 +219,7 @@
       "provider_homepage": "https://www.alibabacloud.com",
       "source_url": "https://www.alibabacloud.com/en/product/swas",
       "offer_url": "https://www.alibabacloud.com/en/product/swas",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "4.00",
       "title": "Alibaba Cloud SAS · Hong Kong (1 mo)",
       "status": "active"
@@ -241,7 +241,7 @@
       "provider_homepage": "https://www.digitalocean.com",
       "source_url": "https://www.digitalocean.com/pricing/droplets",
       "offer_url": "https://www.digitalocean.com/pricing/droplets",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "4.00",
       "title": "DigitalOcean Basic Regular (1 mo)",
       "status": "active"
@@ -263,7 +263,7 @@
       "provider_homepage": "https://www.digitalocean.com",
       "source_url": "https://www.digitalocean.com/pricing/droplets",
       "offer_url": "https://www.digitalocean.com/pricing/droplets",
-      "fetched_at": "2026-12-17T21:53:35+00:00",
+      "fetched_at": "2026-12-18T04:36:25+00:00",
       "price": "6.00",
       "title": "DigitalOcean Basic Regular (1 mo)",
       "status": "active"
