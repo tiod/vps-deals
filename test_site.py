@@ -50,10 +50,12 @@ class SiteTests(unittest.TestCase):
         cls.paths = {urlsplit(url).path for url in cls.urls}
 
     def test_sitemap_pages_and_internal_links(self):
-        self.assertEqual(len(self.paths), 16)
-        self.assertEqual(len(self.urls), 16)
+        self.assertEqual(len(self.paths), 18)
+        self.assertEqual(len(self.urls), 18)
         self.assertIn("/", self.paths)
         self.assertIn("/compare", self.paths)
+        self.assertIn("/privacy", self.paths)
+        self.assertIn("/imprint", self.paths)
         self.assertNotIn("/index.html", self.paths)
         titles = set()
         for path in self.paths:
@@ -72,7 +74,7 @@ class SiteTests(unittest.TestCase):
             titles.add(re.search("<title>(.*?)</title>", html)[1])
             for link in re.findall(r'(?:href|src)="(/[^"]*)"', html):
                 self.assertTrue(link in self.paths or (DIST / link[1:]).is_file(), link)
-        self.assertEqual(len(titles), 16)
+        self.assertEqual(len(titles), 18)
 
     def test_price_order_and_coverage(self):
         snapshot = json.loads((DIST / "prices.json").read_bytes())

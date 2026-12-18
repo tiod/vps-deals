@@ -362,11 +362,13 @@ def main():
             raise ValueError(f"Invalid {marker} marker")
     verification = "".join(f'  <meta name="{key}" content="{clean(value)}">\n' for key, value in tags if value)
 
-    def page(path, title, heading, intro, description, content, og, schema, rows):
+    def page(path, title, heading, intro, description, content, og, schema, rows, updated=None):
         url = base + path
         urls.append(url)
         image = f"/og/{og}.png"
-        write_bytes(SITE_DIR / image[1:], render_og_image(brand, heading, checked.strftime("%b %d, %Y"), base.split("://")[-1]))
+        date = updated or checked.date()
+        date_label = date.strftime("%b %d, %Y")
+        write_bytes(SITE_DIR / image[1:], render_og_image(brand, heading, date_label, base.split("://")[-1]))
         ld = "\n".join('<script type="application/ld+json">' +
                        json.dumps(item, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for item in schema)
         out = load_template("base.html").substitute(
@@ -377,7 +379,7 @@ def main():
             compare_active=' aria-current="page"' if path == "/compare" else "",
             script='<script defer src="/compare.js"></script>' if path == "/compare" else "",
             disclosure=f'<p class="disclosure">{clean(disclosure)}</p>' if has_affiliate_link(rows) else "",
-            verified=checked.date().isoformat(), verified_label=checked.strftime("%b %d, %Y"))
+            date_kind="Updated" if updated else "Checked", verified=date.isoformat(), verified_label=date_label)
         if path == "/":
             out = out.replace("<head>\n", "<head>\n" + verification, 1)
         write(SITE_DIR / (path[1:] + ("index.html" if path.endswith("/") else ".html")), out)
@@ -439,6 +441,16 @@ def main():
         title = f"{name} {site['provider_title']}"
         page(guide, title, title, notes["summary"], notes["summary"], content,
              "provider-" + guide.split("/")[-1], [service], [])
+
+    policy_date = datetime.fromisoformat(site["privacy_updated"]).date()
+    for slug, title, description in (
+        ("privacy", "Privacy policy", "How VPSVector uses site data and how to contact us about your privacy."),
+        ("imprint", "Site operator", "Who operates VPSVector and how to reach them."),
+    ):
+        path = "/" + slug
+        content = load_template(slug + ".html").substitute(copy)
+        schema = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": base + path}
+        page(path, title, title, description, description, content, slug, [schema], [], updated=policy_date)
 
     for asset in ("style.css", "compare.js"):
         shutil.copyfile(TEMPLATE_DIR / asset, SITE_DIR / asset)
