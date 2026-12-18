@@ -1,5 +1,9 @@
 # VPSVector
 
+## 2026-12-18
+
+The site generator publishes a privacy policy and operator contact page with links in the shared footer. Verify both pages on the production domain before submitting publisher applications. Keep the provider links direct while affiliate offers are under review.
+
 ## 2026-12-16
 
 The homepage lists seven entry rates. The comparison page covers twelve plans from eight providers, with filters for RAM, IPv4 and annual commitments. Short deal URLs and redirects cover the previous sitemap. Provider guides retain their existing public paths.
