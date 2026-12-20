@@ -108,7 +108,34 @@ h1 {
   padding: 17px 20px;
   background: white;
 }
-.price-summary-label { font-size: .9rem; font-weight: 650; }
+.price-summary-label {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.price-summary-link {
+  justify-self: start;
+  text-underline-offset: 3px;
+}
+.price-summary-link:hover { color: var(--deep); }
+.price-summary-ram {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 20px;
+  color: var(--accent);
+  background: var(--tint);
+  font-size: .92rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.price-summary-ram span:first-child { text-decoration: underline; }
+.price-summary-ram:focus-visible { outline-offset: -4px; }
 .price-summary-rate {
   display: flex;
   align-items: baseline;
@@ -370,6 +397,7 @@ details summary:hover { color: var(--accent); }
   .price-summary-rate strong { font-size: 1.38rem; }
   .price-summary-note, .price-summary-options { grid-column: 1 / -1; margin-top: 1px; }
   .price-summary-options { gap: 1px 12px; }
+  .price-summary-ram { padding-inline: 14px; }
   h1 { font-size: clamp(1.95rem, 8.7vw, 2.5rem); }
   .intro p { font-size: 1.04rem; margin-top: 12px; }
   .verified { font-size: .88rem; }

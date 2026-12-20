@@ -77,8 +77,19 @@ class SiteTests(unittest.TestCase):
             self.assertTrue((DIST / urlsplit(image).path[1:]).is_file())
             titles.add(re.search("<title>(.*?)</title>", html)[1])
             for link in re.findall(r'(?:href|src)="(/[^"]*)"', html):
-                self.assertTrue(link in self.paths or (DIST / link[1:]).is_file(), link)
+                link_path = urlsplit(link).path
+                self.assertTrue(link_path in self.paths or (DIST / link_path[1:]).is_file(), link)
         self.assertEqual(len(titles), len(self.paths))
+
+    def test_home_links_to_existing_comparison_presets(self):
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        compare = (DIST / "compare.html").read_text(encoding="utf-8")
+        summary = re.search(r'<section class="price-summary"[^>]*>(.*?)</section>', home, re.S)[1]
+        presets = re.search(r'<nav class="compare-presets"[^>]*>(.*?)</nav>', compare, re.S)[1]
+        self.assertEqual(
+            re.findall(r'href="/compare(\?[^"]+)"', summary),
+            re.findall(r'href="(\?[^"]+)"', presets),
+        )
 
     def test_adsense_seller_record(self):
         publisher = scraper.parse_config(build.CONFIG_PATH)["site"]["adsense_publisher"]
