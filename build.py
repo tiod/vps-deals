@@ -296,6 +296,33 @@ def table(plans, snapshot, caption, link=True):
                     order=' <span aria-hidden="true">↑</span>' if len(plans) > 1 else "")
 
 
+def home_price_summary(featured):
+    def rate(plan):
+        if plan is None:
+            return '<p class="price-summary-note">No verified price</p>'
+        amount = money(plan["monthly_cents"], plan["currency"])
+        note = [plan["provider"]]
+        note.append(plan["plan"] if plan["ipv4"] == "Included" else plan["ipv4"])
+        if plan["term_months"] == 12:
+            note.append("annual prepay")
+        elif plan["kind"] != "Monthly":
+            note.append(plan["kind"])
+        return (f'<p class="price-summary-rate"><strong>{clean(amount)}</strong><span>/mo</span></p>'
+                f'<p class="price-summary-note">{" · ".join(map(clean, note))}</p>')
+
+    ipv4 = next((plan for plan in featured if plan["ipv4"] == "Included"), None)
+    monthly = [
+        f'<li><a href="{deal_path(plan["slug"])}">{clean(plan["provider"])}</a></li>'
+        for plan in featured if plan["term_months"] == 1 and plan["kind"] == "Monthly"
+    ]
+    return load_template("price-summary.html").substitute(
+        lowest=rate(next(iter(featured), None)),
+        lowest_ipv4=rate(ipv4),
+        monthly=(f'<ul class="price-summary-options">{"".join(monthly)}</ul>' if monthly
+                 else '<p class="price-summary-note">No verified monthly plans</p>'),
+    )
+
+
 def fx_note(snapshot):
     fx = snapshot["eur_usd"]
     return (f'USD unless marked €. Euro prices use <a href="{escape(fx["source"])}">'
@@ -369,7 +396,8 @@ def main():
             raise ValueError(f"Invalid {marker} marker")
     verification = "".join(f'  <meta name="{key}" content="{clean(value)}">\n' for key, value in tags if value)
 
-    def page(path, title, heading, intro, description, content, og, schema, rows, updated=None):
+    def page(path, title, heading, intro, description, content, og, schema, rows, updated=None,
+             bill="", guides=""):
         url = base + path
         urls.append(url)
         image = f"/og/{og}.png"
@@ -378,10 +406,17 @@ def main():
         write_bytes(SITE_DIR / image[1:], render_og_image(brand, heading, date_label, base.split("://")[-1]))
         ld = "\n".join('<script type="application/ld+json">' +
                        json.dumps(item, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for item in schema)
+        layout = "home" if path == "/" else ""
+        if path.startswith("/guides/"):
+            layout = "story"
         out = load_template("base.html").substitute(
             title=clean(f"{title} | {brand}"), headline=clean(heading), subheading=clean(intro),
             description=clean(description), canonical=clean(url), og_url=clean(url), og_image=clean(base + image),
-            og_site_name=clean(brand), brand=clean(brand), json_ld=ld, content=content,
+            og_site_name=clean(brand), brand=clean(brand), json_ld=ld, content=content + guides,
+            body_class=f' class="{layout}"' if layout else "",
+            extra_style='\n  <link rel="stylesheet" href="/reading.css">' if layout else "",
+            guides_nav='\n        <a href="#guides">Guides</a>' if guides else "",
+            bill=bill,
             home_active=' aria-current="page"' if path == "/" else "",
             compare_active=' aria-current="page"' if path == "/compare" else "",
             script='<script defer src="/compare.js"></script>' if path == "/compare" else "",
@@ -409,16 +444,26 @@ def main():
 
     for key in ("title", "description", "subheading"):
         site[key] = site[key].replace("$providers", str(len(featured)))
-    home = table(featured, snapshot, clean(site["headline"]))
-    guide_links = "".join(
-        f'<li><a href="/guides/{article["slug"]}/">{clean(article["title"])}</a></li>'
-        for article in sorted(articles, key=lambda article: article["updated"], reverse=True)
-    )
+    home = home_price_summary(featured) + table(featured, snapshot, clean(site["headline"]))
+    latest = sorted(articles, key=lambda article: article["updated"], reverse=True)
+
+    def guide_links(current=None):
+        entries = [article for article in latest if article["slug"] != current]
+        if not entries:
+            return ""
+        if current:
+            entries = entries[:3]
+        items = "".join(
+            f'<li><a href="/guides/{a["slug"]}/">{clean(a["title"])}</a></li>' for a in entries
+        )
+        heading = "More buying guides" if current else "Buying guides"
+        return (f'<section id="guides" aria-labelledby="guides-heading">'
+                f'<h2 id="guides-heading">{heading}</h2><ul>{items}</ul></section>')
+
     home += load_template("index.html").substitute(
-        copy, count=len(live), fx_note=facts, ad=affiliate_ad("comparison_ad", "home-ad-title"),
-        guide_links=f'<h2>Buying guides</h2><ul>{guide_links}</ul>' if guide_links else "")
+        copy, count=len(live), fx_note=facts, ad=affiliate_ad("comparison_ad", "home-ad-title"))
     page("/", site["title"], site["headline"],
-         site["subheading"], site["description"], home, "index", [links(featured)], featured)
+         site["subheading"], site["description"], home, "index", [links(featured)], featured, guides=guide_links())
     compare = load_template("filters.html").substitute() + table(live, snapshot, clean(site["comparison_title"]))
     windows_guide = ""
     if "cheap-windows-vps" in slugs:
@@ -504,10 +549,19 @@ def main():
                   "url": base + path, "description": article["description"],
                   "datePublished": article["published"], "dateModified": updated.isoformat(),
                   "author": {"@type": "Organization", "name": brand, "url": base + "/"}}
+        bill = ""
+        if article.get("breakdown"):
+            breakdown = article["breakdown"]
+            line_items = "".join(
+                f'<div><dt>{clean(label)}</dt><dd>{clean(amount)}</dd></div>'
+                for label, amount in breakdown["items"]
+            )
+            bill = (f'  <div class="bill"><p>{clean(breakdown["caption"])}</p>'
+                    f'<dl>{line_items}</dl></div>\n    ')
         page(path, title, title, article["answer"], article["description"], content,
-             "guide-" + slug, [schema], [], updated=updated)
+             "guide-" + slug, [schema], [], updated=updated, bill=bill, guides=guide_links(slug))
 
-    for asset in ("style.css", "compare.js"):
+    for asset in ("style.css", "compare.js", "reading.css", "server-stack.webp"):
         shutil.copyfile(TEMPLATE_DIR / asset, SITE_DIR / asset)
     adsense_publisher = site["adsense_publisher"]
     if not re.fullmatch(r"pub-[0-9]{16}", adsense_publisher):

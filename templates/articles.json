@@ -4,7 +4,15 @@
     "keyword": "cheap windows vps",
     "title": "Cheap Windows VPS: What Will the First Year Cost?",
     "description": "Calculate a cheap Windows VPS bill after licensing. Compare published Linux and Windows rates, then use a first-year budget check before ordering.",
-    "answer": "Start with the price of the Windows image. At 4 GB RAM, AWS Lightsail lists $44 per month for Windows versus $24 for Linux on otherwise matching published specifications. That is a $240 difference over 12 months before tax and optional charges.",
+    "answer": "On AWS Lightsail, a 4 GB Windows VPS costs $528 for a year. The equivalent Linux plan costs $288. Windows adds $240 before tax and optional charges.",
+    "breakdown": {
+      "caption": "AWS Lightsail · 4 GB RAM",
+      "items": [
+        ["Windows per month", "$44"],
+        ["Linux per month", "$24"],
+        ["Extra cost over 12 months", "$240"]
+      ]
+    },
     "published": "2026-12-20",
     "updated": "2026-12-20",
     "images": ["windows-vps-bill.webp", "windows-vps-checkout.webp"]
@@ -14,7 +22,15 @@
     "keyword": "cloud vps server",
     "title": "Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot?",
     "description": "See what DigitalOcean charges when you power off a cloud VPS server, delete it, or keep a snapshot. Compare three bills using the same 48-hour run.",
-    "answer": "On DigitalOcean, powering off a Basic Droplet keeps the server bill running. Deleting it ends server charges. A saved snapshot has its own storage charge. On the 1 GiB plan, deleting after 48 hours costs about $0.43. Keeping it powered off for seven more days raises the bill to $1.93. Deleting at hour 48 and keeping a 5 GB snapshot for one month costs about $0.73.",
+    "answer": "DigitalOcean charges until you delete the Droplet, even when it’s off. Snapshots cost extra.",
+    "breakdown": {
+      "caption": "After 48 hours on a 1 GiB Droplet",
+      "items": [
+        ["Delete immediately", "$0.43"],
+        ["Keep off 7 days, then delete", "$1.93"],
+        ["Delete + 5 GB snapshot for 1 month", "$0.73"]
+      ]
+    },
     "published": "2026-12-20",
     "updated": "2026-12-20",
     "images": ["cloud-vps-three-bills.webp"]

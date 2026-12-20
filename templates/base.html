@@ -18,11 +18,11 @@
   <meta name="twitter:title" content="$title">
   <meta name="twitter:description" content="$description">
   <meta name="twitter:image" content="$og_image">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css">${extra_style}
   $script
   $json_ld
 </head>
-<body>
+<body${body_class}>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap nav">
@@ -32,7 +32,7 @@
         </svg>${brand}
       </a>
       <nav aria-label="Primary">
-        <a href="/"${home_active}>Cheap VPS</a>
+        <a href="/"${home_active}>Cheap VPS</a>${guides_nav}
         <a href="/compare"${compare_active}>Compare</a>
       </nav>
     </div>
@@ -42,7 +42,7 @@
     <div class="intro">
       <div><h1>${headline}</h1><p>${subheading}</p></div>
       <div class="verified"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg> ${date_kind} <time datetime="${verified}">${verified_label}</time></div>
-    </div>
+    ${bill}</div>
     ${content}
   </main>
   <footer class="footer">

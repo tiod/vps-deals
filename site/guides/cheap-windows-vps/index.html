@@ -19,10 +19,11 @@
   <meta name="twitter:description" content="Calculate a cheap Windows VPS bill after licensing. Compare published Linux and Windows rates, then use a first-year budget check before ordering.">
   <meta name="twitter:image" content="https://vpsvector.com/og/guide-cheap-windows-vps.png">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/reading.css">
 
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cheap Windows VPS: What Will the First Year Cost?", "url": "https://vpsvector.com/guides/cheap-windows-vps/", "description": "Calculate a cheap Windows VPS bill after licensing. Compare published Linux and Windows rates, then use a first-year budget check before ordering.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "vpsvector", "url": "https://vpsvector.com/"}}</script>
 </head>
-<body>
+<body class="story">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap nav">
@@ -33,6 +34,7 @@
       </a>
       <nav aria-label="Primary">
         <a href="/">Cheap VPS</a>
+        <a href="#guides">Guides</a>
         <a href="/compare">Compare</a>
       </nav>
     </div>
@@ -40,14 +42,17 @@
   <main class="wrap" id="main">
 
     <div class="intro">
-      <div><h1>Cheap Windows VPS: What Will the First Year Cost?</h1><p>Start with the price of the Windows image. At 4 GB RAM, AWS Lightsail lists $44 per month for Windows versus $24 for Linux on otherwise matching published specifications. That is a $240 difference over 12 months before tax and optional charges.</p></div>
+      <div><h1>Cheap Windows VPS: What Will the First Year Cost?</h1><p>On AWS Lightsail, a 4 GB Windows VPS costs $528 for a year. The equivalent Linux plan costs $288. Windows adds $240 before tax and optional charges.</p></div>
       <div class="verified"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg> Updated <time datetime="2026-12-20">Dec 20, 2026</time></div>
+      <div class="bill"><p>AWS Lightsail · 4 GB RAM</p><dl><div><dt>Windows per month</dt><dd>$44</dd></div><div><dt>Linux per month</dt><dd>$24</dd></div><div><dt>Extra cost over 12 months</dt><dd>$240</dd></div></dl></div>
     </div>
     <article class="reading article" aria-labelledby="windows-cost">
   <h2 id="windows-cost">The Windows price difference at three sizes</h2>
   <p>We paired the public-IPv4 general-purpose plans on the <a href="https://aws.amazon.com/lightsail/pricing/">official Lightsail pricing page</a>. Each pair has the same listed RAM, vCPU count, disk size and transfer allowance. We used published monthly prices in USD on December 20, 2026, without trial credits, taxes or optional services. These are published specs. We did not benchmark the servers.</p>
   <figure>
-    <img src="/windows-vps-bill.webp" width="1200" height="740" alt="Lightsail monthly cost at 1 GB, 2 GB and 4 GB RAM. Windows costs $14, $22 and $44. The paired Linux plans cost $7, $12 and $24." fetchpriority="high">
+    <a href="/windows-vps-bill.webp" aria-label="View the full-size Windows and Linux price chart">
+      <img src="/windows-vps-bill.webp" width="1200" height="740" alt="Lightsail monthly cost at 1 GB, 2 GB and 4 GB RAM. Windows costs $14, $22 and $44. The paired Linux plans cost $7, $12 and $24." fetchpriority="high">
+    </a>
     <figcaption>Windows adds $7, $10 or $20 per month to these three paired plans. Over 12 months, the difference is $84, $120 or $240.</figcaption>
   </figure>
   <p>At 1 GB, the Windows and Linux pairs list 2 vCPUs, 40 GB of SSD storage and 2 TB of transfer. Moving the Windows plan from 1 GB to 2 GB raises the annual total from $168 to $264. Moving from 2 GB to 4 GB raises it to $528. Compare those increments with what your application needs during Windows updates and normal use.</p>
@@ -55,7 +60,9 @@
   <p>Say you have $300 for a full year. The monthly ceiling is $25 before tax. The 2 GB Windows example uses $264, leaving $36 for the entire year. If your backup costs $4 a month, the total reaches $312 and misses the budget by $12. The backup amount is an example, so replace it with the price in your own cart.</p>
   <p>If a provider lists $18 a month for compute and adds $9 for Windows, the annual total is $324 before tax. A $25 budget has room for at most a $7 monthly license on that $18 plan, and any recurring extra reduces that room. <a href="https://docs.vultr.com/support/platform/billing/is-a-windows-license-included-in-the-monthly-price">Vultr’s billing documentation</a> is an example of a provider that quotes licensing separately.</p>
   <figure>
-    <img src="/windows-vps-checkout.webp" width="1200" height="740" alt="First-year budget example. A $22 monthly Windows bundle plus $4 monthly backups equals $26 per month or $312 per year." loading="lazy">
+    <a href="/windows-vps-checkout.webp" aria-label="View the full-size budget example">
+      <img src="/windows-vps-checkout.webp" width="1200" height="740" alt="First-year budget example. A $22 monthly Windows bundle plus $4 monthly backups equals $26 per month or $312 per year." loading="lazy">
+    </a>
     <figcaption>Use the payable Windows price in your calculation. Add a separate license only if the provider bills it separately.</figcaption>
   </figure>
   <h2>Questions to resolve at checkout</h2>
@@ -69,7 +76,7 @@
   </details>
   <p><a href="/compare">Compare the general VPS catalog</a> or <a href="/methodology">see how we verify prices</a>.</p>
 </article>
-
+<section id="guides" aria-labelledby="guides-heading"><h2 id="guides-heading">More buying guides</h2><ul><li><a href="/guides/cloud-vps-server-billing/">Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot?</a></li></ul></section>
   </main>
   <footer class="footer">
     <div class="wrap footer-content">

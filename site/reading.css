@@ -1,0 +1,403 @@
+/* Shared shell for the price index and buying guides. */
+:root {
+  --paper: #f3f7f6;
+  --ink: #102e30;
+  --muted: #506667;
+  --accent: #006b56;
+  --line: #dce6e4;
+  --gutter: clamp(18px, 4vw, 56px);
+  --width: 1160px;
+  --inset: max(var(--gutter), (100% - var(--width)) / 2);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { width: calc(100% - 2 * var(--inset)); }
+a, summary { touch-action: manipulation; }
+.nav { min-height: 68px; }
+.nav .brand { font-size: 1.45rem; gap: 7px; font-weight: 750; }
+.nav nav { gap: 30px; }
+.nav nav a { padding-block: 21px 18px; font-size: .97rem; }
+.nav nav a[href="/compare"] {
+  padding: 9px 20px;
+  color: white;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+}
+.nav nav a[href="/compare"]:hover { background: var(--deep); }
+
+main.wrap {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--inset) minmax(0,1fr) var(--inset);
+}
+main > * { grid-column: 2; min-width: 0; }
+.disclosure { margin-block: 12px; }
+
+.intro {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 18px 5%;
+  margin: 0;
+  padding: 40px var(--inset) 46px;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse 43% 140% at 76% 68%, #12564e, transparent), #092e30;
+  color: white;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#90ffe416 1px, transparent 1px),
+                    linear-gradient(90deg, #90ffe416 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(90deg, transparent 34%, #000 80%);
+}
+.intro > :first-child { align-self: end; }
+h1 {
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -.043em;
+  text-wrap: balance;
+}
+.intro p {
+  margin-top: 14px;
+  color: #ddf2ed;
+  font-size: 1.125rem;
+  line-height: 1.56;
+  max-width: 54ch;
+}
+.verified {
+  align-self: start;
+  grid-column: 1;
+  font-weight: 500;
+  color: #b8e8db;
+  font-size: .91rem;
+}
+.verified svg { color: #65eac2; margin-right: 3px; }
+.home .intro { padding-block: 36px 66px; }
+.home .intro::after {
+  content: "";
+  grid-area: 1 / 2 / 3;
+  align-self: stretch;
+  background: url(/server-stack.webp) center / contain no-repeat;
+  filter: drop-shadow(0 15px 15px #00171755);
+}
+
+.price-summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 1px;
+  margin: -32px 0 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--line);
+  box-shadow: 0 4px 18px #0c343314;
+}
+.price-summary-item {
+  min-width: 0;
+  padding: 17px 20px;
+  background: white;
+}
+.price-summary-label { font-size: .9rem; font-weight: 650; }
+.price-summary-rate {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 3px;
+  color: var(--accent);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.price-summary-rate strong { font-size: 1.65rem; letter-spacing: -.025em; }
+.price-summary-rate span, .price-summary-note { font-size: .86rem; color: var(--muted); }
+.price-summary-note { margin-top: 4px; }
+.price-summary-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0;
+}
+.price-summary-options a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: .92rem;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* Keep the provider and its price together at every width. */
+.table-frame {
+  position: relative;
+  box-shadow: 0 1px 3px #0c343314, 0 8px 30px #0c343309;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+table { font-size: .95rem; }
+thead { background: #e9f3f0; }
+thead th { padding-block: 14px; font-size: .88rem; color: #31514c; }
+th, td { padding-block: 12px; }
+tbody th { font-size: 1.06rem; letter-spacing: -.012em; }
+th small, td small { font-size: .84rem; font-weight: 400; letter-spacing: 0; }
+.price { font-size: 1.25rem; background: transparent; }
+.source-cell a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  gap: 6px;
+  font-size: .9rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.source-cell a:hover { text-decoration: underline; }
+.source-cell span { font-size: 1.12rem; }
+[data-ipv4="Included"] td:nth-child(7)::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  border: solid #008060;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 0 7px 1px 2px;
+}
+.below { margin-block: 22px 30px; }
+.button { text-align: center; }
+.home .guide {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  max-width: none;
+  padding: 24px 0;
+  margin: 0;
+  gap: 4px 20px;
+  border-block: 1px solid #ccdcd8;
+}
+.home .guide > * { grid-column: 1; margin: 0; }
+.home .guide > :last-child { grid-area: 1 / 2 / 5; }
+.home .guide h2 { font-size: 1.2rem; }
+.home .guide p { font-size: .92rem; }
+.home .guide .fine { color: var(--muted); font-size: .82rem; }
+.home .guide .button { color: var(--accent); background: white; border: 1px solid #8fb7ad; }
+.home .guide .button:hover { background: var(--tint); }
+
+/* The comparison in a guide is readable independently of its chart. */
+.story { background: white; }
+.story .intro { grid-template-columns: minmax(0, 1.68fr) minmax(340px, 1fr); }
+.story h1 { font-size: clamp(2.1rem, 3.55vw, 3.05rem); line-height: 1.12; }
+.story .intro > :first-child p { max-width: 62ch; }
+.bill {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  border-radius: 15px;
+  padding: 22px 26px 13px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 12px 36px #021f2033;
+  font-variant-numeric: tabular-nums;
+}
+.bill p { color: var(--ink); font-weight: 700; font-size: 1.08rem; margin: 0; }
+.bill dl { margin: 14px 0 0; }
+.bill dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 12px;
+  line-height: 1.4;
+  border-top: 1px solid var(--line);
+}
+.bill dd { color: var(--accent); font-weight: 700; font-size: 1.32rem; margin: 0; }
+.article, .answers, #guides {
+  width: min(100%, 740px);
+  max-width: none;
+  margin: 46px auto;
+  font-size: 1.125rem;
+  line-height: 1.72;
+}
+.article h2, .answers h2, #guides h2 {
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+.article h2:not(:first-child) { margin-top: 42px; }
+.reading p { color: #334c4a; margin-top: 16px; }
+.article figure { margin: 28px 0; }
+.article figcaption { font-size: .98rem; line-height: 1.55; margin-top: 12px; }
+.article figure a { display: block; cursor: zoom-in; }
+.article details, .answers details {
+  contain: layout paint;
+  isolation: isolate;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #cddbd8;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+details:first-of-type { margin-top: 14px; }
+details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  gap: 14px;
+  padding: 18px 4px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: 0 5px 5px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+details[open] summary::after { transform: rotate(225deg); margin-block: 5px 0; }
+details summary:hover { color: var(--accent); }
+.reading summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.reading details p { margin: 0 4px 16px; }
+#guides { margin-top: 0; scroll-margin-block: 30px; }
+#guides ul { margin: 12px 0 0; list-style: none; padding: 0; }
+#guides li { padding-block: 12px; }
+#guides a { font-weight: 600; }
+.footer-content { flex-wrap: wrap; gap: 14px 24px; }
+.footer-content a { padding-block: 6px; }
+
+@media (max-width: 1080px) {
+  :root { --gutter: 24px; }
+  .intro { gap: 14px 4%; }
+  .bill { padding-inline: 20px; }
+  .story .intro { grid-template-columns: minmax(0, 1fr) 340px; }
+  th, td { padding-inline: 7px; }
+  table { font-size: .9rem; }
+}
+
+@media (max-width: 960px) {
+  .intro p { font-size: 1.05rem; }
+  .story .intro, .home .intro { padding-block: 30px 50px; }
+  .story .intro { grid-template-columns: minmax(0, 1fr); padding-bottom: 30px; }
+  .bill { grid-area: auto; max-width: 600px; margin-top: 6px; }
+  .home .guide { grid-template-columns: 1fr; }
+  .home .guide > :last-child { grid-area: auto; margin-top: 10px; }
+  .price-summary { margin-top: -24px; }
+}
+
+@media (max-width: 880px) {
+  .table-frame {
+    background: transparent;
+    border: 0;
+    overflow: visible;
+    box-shadow: none;
+  }
+  tbody { display: grid; gap: 16px; }
+  tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .8fr) minmax(0, 1.4fr);
+    gap: 15px 10px;
+    padding: 19px 18px 14px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 4px #153f3710;
+  }
+  tbody tr:hover { background: white; }
+  tbody th { grid-column: 1 / 3; font-size: 1.18rem; }
+  tbody th a { display: inline-block; padding-block: 5px; margin-block: -5px; }
+  .price { font-size: 1.45rem; line-height: 1.2; }
+  .price::after { font-size: .86rem; color: var(--muted); }
+  .price small, th small { font-size: .86rem; margin-top: 4px; }
+  .spec { font-size: .98rem; font-weight: 550; line-height: 1.35; }
+  .spec span { font-size: .84rem; margin-bottom: 4px; }
+  .spec:nth-child(6) {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: -10px;
+  }
+  .spec:nth-child(7) { grid-column: 1 / 3; align-self: center; }
+  .spec:nth-child(6) span, .spec:nth-child(7) span {
+    display: inline-block;
+    margin: 0 12px 0 0;
+  }
+  [data-ipv4="Included"] td:nth-child(7)::before { content: none; }
+  tbody tr .source-cell { grid-column: 3; justify-self: end; }
+  .source-cell a { min-height: 42px; font-size: .94rem; }
+  .below { margin-top: 18px; align-items: stretch; }
+  .below .button { padding: 13px; }
+}
+@media (max-width: 680px) {
+  :root { --gutter: 18px; }
+  .nav { min-height: 60px; gap: 8px; }
+  .nav .brand { font-size: 1.22rem; gap: 6px; }
+  .brand svg { width: 28px; }
+  .nav nav { gap: 18px; }
+  .nav nav a { font-size: .94rem; padding-block: 12px; }
+  .nav nav a[href="/"] { display: none; }
+  .nav nav a[href="/compare"] { padding: 9px 14px; }
+  .intro, .home .intro { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .home .intro::after { display: none; }
+  .intro::before { mask-image: linear-gradient(105deg,transparent 45%,#000); }
+  .home .intro { padding-block: 28px 44px; }
+  .price-summary { grid-template-columns: minmax(0, 1fr); margin-bottom: 16px; }
+  .price-summary-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1px 8px;
+    padding: 10px 14px;
+  }
+  .price-summary-rate { margin: 0; }
+  .price-summary-rate strong { font-size: 1.38rem; }
+  .price-summary-note, .price-summary-options { grid-column: 1 / -1; margin-top: 1px; }
+  .price-summary-options { gap: 1px 12px; }
+  h1 { font-size: clamp(1.95rem, 8.7vw, 2.5rem); }
+  .intro p { font-size: 1.04rem; margin-top: 12px; }
+  .verified { font-size: .88rem; }
+  .story h1 { font-size: clamp(1.75rem, 7.7vw, 2.22rem); line-height: 1.15; }
+  .story .intro { padding-block: 26px; }
+  .story .intro p { line-height: 1.5; }
+  .bill { padding: 16px 18px 6px; margin: 5px 0 0; }
+  .bill p { font-size: 1rem; }
+  .bill dl { margin-top: 10px; }
+  .bill dl div { font-size: .96rem; padding-block: 10px; }
+  .bill dd { font-size: 1.19rem; }
+  .article, .answers, #guides { font-size: 1.0625rem; line-height: 1.65; margin-block: 30px; }
+  .article h2:not(:first-child) { margin-top: 32px; }
+  .article figure { margin: 22px 0; }
+  .reading p { margin-top: 12px; }
+  #guides { margin-top: 0; }
+  .footer-content { gap: 6px 18px; }
+  .footer-content span { width: 100%; font-weight: 700; }
+}
+@media (max-width: 370px) {
+  :root { --gutter: 14px; }
+  .nav nav { gap: 10px; }
+  .nav nav a[href="/compare"] { padding-inline: 10px; }
+  .nav .brand { font-size: 1.1rem; }
+  tbody tr { padding-inline: 14px; column-gap: 6px; }
+  .spec { font-size: .93rem; }
+  .bill { padding: 12px 13px 4px; }
+  .bill dl div { font-size: .92rem; gap: 8px; padding-block: 8px; }
+  .story .intro { padding-block: 20px; gap: 8px; }
+  .story .intro > :first-child p { margin-top: 8px; }
+}
