@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+Admitad approved the VPSVector ad space for is*hosting. The comparison page keeps a labeled US VPS placement below the comparison content, with a commission disclosure and an official deep link to the advertiser's US VPS page.
+
 The comparison methodology documents source checks, billing examples, network limits and corrections. The privacy policy covers future Google display ads. The site generator publishes the verified AdSense publisher's seller record at /ads.txt. AdSense account and site review determine when display advertising can begin.
 
 ## 2026-12-18
