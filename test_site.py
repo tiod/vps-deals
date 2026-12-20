@@ -82,19 +82,24 @@ class SiteTests(unittest.TestCase):
         self.assertEqual((DIST / "ads.txt").read_text(encoding="utf-8"),
                          f"google.com, {publisher}, DIRECT, f08c47fec0942fa0\n")
 
-    def test_comparison_ad_is_labeled_and_limited_to_compare(self):
+    def test_comparison_ads_are_labeled_and_limited_to_compare(self):
         site = scraper.parse_config(build.CONFIG_PATH)["site"]
+        expected = {
+            placement.replace("_", "-") + "-title": site[f"{placement}_url"]
+            for placement in ("comparison_ad", "comparison_tool_ad") if site.get(f"{placement}_url")
+        }
         for page in DIST.rglob("*.html"):
             html = page.read_text(encoding="utf-8")
-            slots = re.findall(r'<aside[^>]*aria-labelledby="comparison-ad-title">.*?</aside>', html, re.S)
-            if site.get("comparison_ad_url") and page == DIST / "compare.html":
-                self.assertEqual(len(slots), 1)
-                self.assertIn("Advertisement", slots[0])
-                self.assertIn("may earn a commission", slots[0])
-                url = build.clean(site["comparison_ad_url"])
-                self.assertIn(f'href="{url}" rel="sponsored nofollow"', slots[0])
-            else:
+            slots = re.findall(r'<aside[^>]*aria-labelledby="(comparison-(?:tool-)?ad-title)">(.*?)</aside>', html, re.S)
+            if page != DIST / "compare.html":
                 self.assertFalse(slots, page)
+                continue
+            self.assertCountEqual([heading for heading, _ in slots], expected)
+            for heading, slot in slots:
+                self.assertIn("Advertisement", slot)
+                self.assertIn("may earn a commission", slot)
+                url = build.clean(expected[heading])
+                self.assertIn(f'href="{url}" rel="sponsored nofollow"', slot)
 
     def test_price_order_and_coverage(self):
         snapshot = json.loads((DIST / "prices.json").read_bytes())
