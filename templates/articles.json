@@ -8,5 +8,15 @@
     "published": "2026-12-20",
     "updated": "2026-12-20",
     "images": ["windows-vps-bill.webp", "windows-vps-checkout.webp"]
+  },
+  {
+    "slug": "cloud-vps-server-billing",
+    "keyword": "cloud vps server",
+    "title": "Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot?",
+    "description": "See what DigitalOcean charges when you power off a cloud VPS server, delete it, or keep a snapshot. Compare three bills using the same 48-hour run.",
+    "answer": "On DigitalOcean, powering off a Basic Droplet keeps the server bill running. Deleting it ends server charges. A saved snapshot has its own storage charge. On the 1 GiB plan, deleting after 48 hours costs about $0.43. Keeping it powered off for seven more days raises the bill to $1.93. Deleting at hour 48 and keeping a 5 GB snapshot for one month costs about $0.73.",
+    "published": "2026-12-20",
+    "updated": "2026-12-20",
+    "images": ["cloud-vps-three-bills.webp"]
   }
 ]

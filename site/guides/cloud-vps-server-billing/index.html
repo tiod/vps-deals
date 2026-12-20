@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot? | vpsvector</title>
+  <meta name="description" content="See what DigitalOcean charges when you power off a cloud VPS server, delete it, or keep a snapshot. Compare three bills using the same 48-hour run.">
+  <link rel="canonical" href="https://vpsvector.com/guides/cloud-vps-server-billing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="vpsvector">
+  <meta property="og:title" content="Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot? | vpsvector">
+  <meta property="og:description" content="See what DigitalOcean charges when you power off a cloud VPS server, delete it, or keep a snapshot. Compare three bills using the same 48-hour run.">
+  <meta property="og:url" content="https://vpsvector.com/guides/cloud-vps-server-billing/">
+  <meta property="og:image" content="https://vpsvector.com/og/guide-cloud-vps-server-billing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot? | vpsvector">
+  <meta name="twitter:description" content="See what DigitalOcean charges when you power off a cloud VPS server, delete it, or keep a snapshot. Compare three bills using the same 48-hour run.">
+  <meta name="twitter:image" content="https://vpsvector.com/og/guide-cloud-vps-server-billing.png">
+  <link rel="stylesheet" href="/style.css">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot?", "url": "https://vpsvector.com/guides/cloud-vps-server-billing/", "description": "See what DigitalOcean charges when you power off a cloud VPS server, delete it, or keep a snapshot. Compare three bills using the same 48-hour run.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "vpsvector", "url": "https://vpsvector.com/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="vpsvector home">
+        <svg width="34" height="33" viewBox="0 0 34 33" fill="currentColor" aria-hidden="true">
+          <path d="M0 3h8l9 17 4-8h8L17 33Z"/><path fill="#19a979" d="M15 3h18l-3.3 6H18Z"/>
+        </svg>vpsvector
+      </a>
+      <nav aria-label="Primary">
+        <a href="/">Cheap VPS</a>
+        <a href="/compare">Compare</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+
+    <div class="intro">
+      <div><h1>Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot?</h1><p>On DigitalOcean, powering off a Basic Droplet keeps the server bill running. Deleting it ends server charges. A saved snapshot has its own storage charge. On the 1 GiB plan, deleting after 48 hours costs about $0.43. Keeping it powered off for seven more days raises the bill to $1.93. Deleting at hour 48 and keeping a 5 GB snapshot for one month costs about $0.73.</p></div>
+      <div class="verified"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg> Updated <time datetime="2026-12-20">Dec 20, 2026</time></div>
+    </div>
+    <article class="reading article" aria-labelledby="cloud-vps-bill">
+  <h2 id="cloud-vps-bill">One server, three bills</h2>
+  <p>All three examples start with the same 48-hour run on a DigitalOcean Basic Regular Droplet with 1 GiB of RAM. On December 20, 2026, the <a href="https://www.digitalocean.com/pricing/droplets">published rate</a> was $0.00893 per hour with a $6 monthly cap. The examples use the published rate, assume the instance usage falls within one billing month, and exclude tax, credits, traffic overages and other resources.</p>
+  <figure>
+    <img src="/cloud-vps-three-bills.webp" width="1200" height="740" alt="For a 48-hour run, deleting the server costs about $0.43. Powering it off for seven more days before deleting costs about $1.93. Deleting it and keeping a 5 GB snapshot for a full month costs about $0.73." fetchpriority="high">
+    <figcaption>All three cases include the initial 48 hours. The third also includes one full month of snapshot storage.</figcaption>
+  </figure>
+  <h2>Power off after 48 hours and keep the server for seven days</h2>
+  <p>If you keep the powered-off Droplet for another 168 hours, the total billed time becomes 216 hours. At $0.00893 an hour, the first 48 hours are $0.42864 and the seven idle days add $1.50024. Rounded to cents, the server bill is about <strong>$1.93</strong>. DigitalOcean keeps the compute reserved while the server is off. <a href="https://docs.digitalocean.com/products/droplets/details/pricing/">Read the bundled CPU billing rule</a>.</p>
+  <h2>Delete the server at the end of hour 48</h2>
+  <p>The server bill stops at about <strong>$0.43</strong>. DigitalOcean meters bundled CPU Droplets from creation to deletion and bills by the second, subject to a minimum charge of 60 seconds or $0.01, whichever is higher. A second test on a new Droplet starts its own meter. For example, four separate 30-minute tests on this plan would cost at least $0.04 in compute charges at that minimum.</p>
+  <h2>Delete the server and keep a snapshot</h2>
+  <p>Assume the saved Droplet snapshot has a billable size of 5 GB and you keep it for a full month. DigitalOcean charges <a href="https://docs.digitalocean.com/products/snapshots/details/pricing/">$0.06 per GB per month for Droplet snapshots</a>. The snapshot adds $0.30, bringing the example total to about <strong>$0.73</strong>. Use the snapshot’s size when doing the math. This plan includes a 25 GiB disk, which is a separate figure from the 5 GB snapshot in the example.</p>
+  <p>To see how sensitive the result is to snapshot size, substitute 20 GB. A full month of storage costs $1.20, so the 48-hour run plus the snapshot comes to about $1.63. Both snapshot examples include storage for a full month and no time on a restored server.</p>
+  <h2>Questions to check before you delete</h2>
+  <details>
+    <summary>Does the $6 monthly cap also cover a retained snapshot?</summary>
+    <p>The $6 cap applies to the server in this example. A retained Droplet snapshot is billed separately. At the published rate, a 5 GB snapshot you keep for an additional full month adds another $0.30 even when the original server is gone.</p>
+  </details>
+  <details>
+    <summary>What if I restore the snapshot to run another test?</summary>
+    <p>Creating a new Droplet from the snapshot starts a new server bill. Another 48 hours at the same rate adds about $0.43. If you keep the snapshot after restoring, its storage charge continues as a separate line.</p>
+  </details>
+  <p><a href="/compare">Compare VPS plan prices and billing terms</a>.</p>
+</article>
+
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>vpsvector</span>
+      <a href="/methodology">How we compare</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/imprint">Site operator</a>
+      <a href="/prices.json">Download price data (JSON)</a>
+    </div>
+  </footer>
+</body>
+</html>

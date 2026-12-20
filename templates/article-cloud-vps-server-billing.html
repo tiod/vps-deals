@@ -1,0 +1,25 @@
+<article class="reading article" aria-labelledby="cloud-vps-bill">
+  <h2 id="cloud-vps-bill">One server, three bills</h2>
+  <p>All three examples start with the same 48-hour run on a DigitalOcean Basic Regular Droplet with 1 GiB of RAM. On December 20, 2026, the <a href="https://www.digitalocean.com/pricing/droplets">published rate</a> was $0.00893 per hour with a $6 monthly cap. The examples use the published rate, assume the instance usage falls within one billing month, and exclude tax, credits, traffic overages and other resources.</p>
+  <figure>
+    <img src="/cloud-vps-three-bills.webp" width="1200" height="740" alt="For a 48-hour run, deleting the server costs about $0.43. Powering it off for seven more days before deleting costs about $1.93. Deleting it and keeping a 5 GB snapshot for a full month costs about $0.73." fetchpriority="high">
+    <figcaption>All three cases include the initial 48 hours. The third also includes one full month of snapshot storage.</figcaption>
+  </figure>
+  <h2>Power off after 48 hours and keep the server for seven days</h2>
+  <p>If you keep the powered-off Droplet for another 168 hours, the total billed time becomes 216 hours. At $0.00893 an hour, the first 48 hours are $0.42864 and the seven idle days add $1.50024. Rounded to cents, the server bill is about <strong>$1.93</strong>. DigitalOcean keeps the compute reserved while the server is off. <a href="https://docs.digitalocean.com/products/droplets/details/pricing/">Read the bundled CPU billing rule</a>.</p>
+  <h2>Delete the server at the end of hour 48</h2>
+  <p>The server bill stops at about <strong>$0.43</strong>. DigitalOcean meters bundled CPU Droplets from creation to deletion and bills by the second, subject to a minimum charge of 60 seconds or $0.01, whichever is higher. A second test on a new Droplet starts its own meter. For example, four separate 30-minute tests on this plan would cost at least $0.04 in compute charges at that minimum.</p>
+  <h2>Delete the server and keep a snapshot</h2>
+  <p>Assume the saved Droplet snapshot has a billable size of 5 GB and you keep it for a full month. DigitalOcean charges <a href="https://docs.digitalocean.com/products/snapshots/details/pricing/">$0.06 per GB per month for Droplet snapshots</a>. The snapshot adds $0.30, bringing the example total to about <strong>$0.73</strong>. Use the snapshot’s size when doing the math. This plan includes a 25 GiB disk, which is a separate figure from the 5 GB snapshot in the example.</p>
+  <p>To see how sensitive the result is to snapshot size, substitute 20 GB. A full month of storage costs $1.20, so the 48-hour run plus the snapshot comes to about $1.63. Both snapshot examples include storage for a full month and no time on a restored server.</p>
+  <h2>Questions to check before you delete</h2>
+  <details>
+    <summary>Does the $6 monthly cap also cover a retained snapshot?</summary>
+    <p>The $6 cap applies to the server in this example. A retained Droplet snapshot is billed separately. At the published rate, a 5 GB snapshot you keep for an additional full month adds another $0.30 even when the original server is gone.</p>
+  </details>
+  <details>
+    <summary>What if I restore the snapshot to run another test?</summary>
+    <p>Creating a new Droplet from the snapshot starts a new server bill. Another 48 hours at the same rate adds about $0.43. If you keep the snapshot after restoring, its storage charge continues as a separate line.</p>
+  </details>
+  <p><a href="/compare">Compare VPS plan prices and billing terms</a>.</p>
+</article>
