@@ -1,9 +1,23 @@
-<form id="filters" hidden>
-  <label>Minimum RAM
-    <select name="memory"><option value="0">Any size</option><option value="1">1 GB</option><option value="2">2 GB</option><option value="4">4 GB</option></select>
-  </label>
-  <label><input type="checkbox" name="ipv4"> IPv4 included</label>
-  <label><input type="checkbox" name="monthly"> Hide annual offers</label>
-  <button type="reset">Reset</button>
-  <output aria-live="polite"></output>
-</form>
+<div class="compare-tools">
+  <nav class="compare-presets" aria-label="Quick filters">
+    <a href="?ipv4=1">Public IPv4</a>
+    <a href="?monthly=1">Pay monthly</a>
+    <a href="?memory=4">At least 4 GB RAM</a>
+  </nav>
+  <noscript><p>Enable JavaScript to filter the verified plans below.</p></noscript>
+  <section class="compare-result" aria-label="Verified price summary" role="status" hidden>
+    <h2 class="compare-result-heading">Lowest verified rate</h2>
+    <p class="compare-result-count"></p>
+    <p class="compare-result-price"></p>
+    <p class="compare-result-plan"></p>
+    <p class="compare-result-billing"></p>
+  </section>
+  <form id="filters" aria-label="Refine filters" hidden>
+    <label>Minimum RAM
+      <select name="memory"><option value="0">Any size</option><option value="1">1 GB</option><option value="2">2 GB</option><option value="4">4 GB</option></select>
+    </label>
+    <label><input type="checkbox" name="ipv4"> Public IPv4</label>
+    <label><input type="checkbox" name="monthly"> Monthly billing</label>
+    <button type="reset">Clear filters</button>
+  </form>
+</div>

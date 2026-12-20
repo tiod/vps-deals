@@ -1,0 +1,135 @@
+.compare-tools {
+  display: grid;
+  gap: 14px;
+  margin-block: 24px 20px;
+}
+
+.compare-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.compare-presets a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #b6ccc3;
+  border-radius: 8px;
+  background: white;
+  color: #0c4940;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.compare-presets a:hover {
+  background: #e9f7f1;
+}
+
+.compare-presets a[aria-current] {
+  border-color: #006b56;
+  background: #006b56;
+  color: white;
+}
+
+.compare-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 16px 18px;
+  border: 1px solid #c6ddd4;
+  border-inline-start: 4px solid #006b56;
+  border-radius: 10px;
+  background: white;
+  contain: layout paint;
+}
+
+.compare-result-heading {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.compare-result-count {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.compare-result-price {
+  grid-column: 1 / -1;
+  color: #006b56;
+  font-size: 1.65rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.compare-result-plan, .compare-result-billing {
+  grid-column: 1 / -1;
+  font-size: .94rem;
+}
+
+.compare-result-plan {
+  font-weight: 650;
+}
+
+.compare-result-billing {
+  color: #415b56;
+}
+
+.compare-result p:empty {
+  display: none;
+}
+
+.compare-tools #filters {
+  margin: 0;
+  gap: 6px 20px;
+}
+
+.compare-tools #filters > label {
+  min-height: 44px;
+}
+
+.compare-tools #filters select, .compare-tools #filters button {
+  min-height: 38px;
+}
+
+@media (max-width: 540px) {
+  .compare-tools {
+    gap: 12px;
+    margin-block: 18px 14px;
+  }
+
+  .compare-presets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .compare-result {
+    padding: 12px;
+    column-gap: 8px;
+  }
+
+  .compare-tools #filters {
+    gap: 2px 12px;
+  }
+
+  .compare-tools #filters label {
+    font-size: .94rem;
+  }
+
+  .compare-tools + .table-frame tbody tr {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .compare-tools + .table-frame .spec {
+    font-size: .9rem;
+  }
+
+  .compare-tools + .table-frame .spec span,
+  .compare-tools + .table-frame .price small {
+    font-size: .81rem;
+  }
+}

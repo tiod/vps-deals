@@ -261,7 +261,37 @@ def memory_gb(value):
     return float(count) * {"MB": 1e6, "MiB": 2**20, "GB": 1e9, "GiB": 2**30}[unit] / 1e9
 
 
-def render_row(item, snapshot, link):
+def comparison_metadata(item, price):
+    kind = item["kind"]
+    term = item["term_months"]
+    if not item.get("price"):
+        billing = "Check pricing and billing with the provider."
+    elif term == 12:
+        total = money(item["monthly_cents"] * term, item["currency"])
+        billing = f"Annual prepayment. {total} for the first year at the listed rate."
+        if item.get("renewal_cents"):
+            renewal = money(item["renewal_cents"], item["currency"])
+            billing += f" Renews at {renewal}/mo."
+    elif kind == "From":
+        billing = "Starting price. Confirm the billing term and upfront total at checkout."
+    elif kind == "On demand":
+        billing = "Usage-based billing. The displayed rate is a monthly equivalent."
+    elif kind == "Excl. VAT":
+        billing = "Price excludes VAT. Check the payable total at checkout."
+    elif kind == "Monthly" and term == 1:
+        billing = "Monthly pricing. No annual prepayment."
+    else:
+        billing = "Check the billing term with the provider."
+    attributes = {
+        "monthly": "1" if item.get("price") and term == 1 and kind == "Monthly" else "0",
+        "verified-price": price if item.get("price") else "",
+        "plan-label": f'{item["provider"]} · {item["plan"]}',
+        "billing": billing,
+    }
+    return "".join(f' data-{name}="{clean(value)}"' for name, value in attributes.items())
+
+
+def render_row(item, snapshot, link, compare=False):
     fields = {k: escape(str(v)) for k, v in item.items()}
     name = fields["provider"]
     slug = fields["slug"]
@@ -282,7 +312,8 @@ def render_row(item, snapshot, link):
     cells = "".join(f'<td role="cell" class="spec"><span aria-hidden="true">{key}</span>{value}</td>'
                     for key, value in specs)
     rel = ' rel="sponsored nofollow noopener"' if item["offer_url"] != item["source_url"] else ""
-    return f"""<tr role="row" data-gb="{memory_gb(item['memory'])}" data-term="{fields['term_months']}" data-ipv4="{fields['ipv4']}">
+    details = comparison_metadata(item, price) if compare else ""
+    return f"""<tr role="row" data-gb="{memory_gb(item['memory'])}" data-term="{fields['term_months']}" data-ipv4="{fields['ipv4']}"{details}>
        <th scope="row" role="rowheader">{label}<small>{fields['plan']}</small></th>
        <td role="cell" class="price">{price}<small class="{note_class}">{note}</small></td>
        {cells}
@@ -290,8 +321,8 @@ def render_row(item, snapshot, link):
      </tr>"""
 
 
-def table(plans, snapshot, caption, link=True):
-    rows = "\n".join(render_row(p, snapshot, link) for p in plans)
+def table(plans, snapshot, caption, link=True, compare=False):
+    rows = "\n".join(render_row(p, snapshot, link, compare) for p in plans)
     return load_template("table.html").substitute(caption=caption, rows=rows,
                     order=' <span aria-hidden="true">↑</span>' if len(plans) > 1 else "")
 
@@ -409,12 +440,17 @@ def main():
         layout = "home" if path == "/" else ""
         if path.startswith("/guides/"):
             layout = "story"
+        stylesheet = ""
+        if path == "/compare":
+            stylesheet = '/comparison.css'
+        elif layout:
+            stylesheet = '/reading.css'
         out = load_template("base.html").substitute(
             title=clean(f"{title} | {brand}"), headline=clean(heading), subheading=clean(intro),
             description=clean(description), canonical=clean(url), og_url=clean(url), og_image=clean(base + image),
             og_site_name=clean(brand), brand=clean(brand), json_ld=ld, content=content + guides,
             body_class=f' class="{layout}"' if layout else "",
-            extra_style='\n  <link rel="stylesheet" href="/reading.css">' if layout else "",
+            extra_style=f'\n  <link rel="stylesheet" href="{stylesheet}">' if stylesheet else "",
             guides_nav='\n        <a href="#guides">Guides</a>' if guides else "",
             bill=bill,
             home_active=' aria-current="page"' if path == "/" else "",
@@ -464,7 +500,8 @@ def main():
         copy, count=len(live), fx_note=facts, ad=affiliate_ad("comparison_ad", "home-ad-title"))
     page("/", site["title"], site["headline"],
          site["subheading"], site["description"], home, "index", [links(featured)], featured, guides=guide_links())
-    compare = load_template("filters.html").substitute() + table(live, snapshot, clean(site["comparison_title"]))
+    compare = load_template("filters.html").substitute()
+    compare += table(live, snapshot, clean(site["comparison_title"]), compare=True)
     windows_guide = ""
     if "cheap-windows-vps" in slugs:
         windows_guide = """<h2>How do Windows licenses change the bill?</h2>
@@ -561,7 +598,7 @@ def main():
         page(path, title, title, article["answer"], article["description"], content,
              "guide-" + slug, [schema], [], updated=updated, bill=bill, guides=guide_links(slug))
 
-    for asset in ("style.css", "compare.js", "reading.css", "server-stack.webp"):
+    for asset in ("style.css", "compare.js", "comparison.css", "reading.css", "server-stack.webp"):
         shutil.copyfile(TEMPLATE_DIR / asset, SITE_DIR / asset)
     adsense_publisher = site["adsense_publisher"]
     if not re.fullmatch(r"pub-[0-9]{16}", adsense_publisher):

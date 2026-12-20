@@ -19,6 +19,7 @@
   <meta name="twitter:description" content="Compare VPS prices by RAM, public IPv4 and billing term. Check regional limits, annual commitments and renewal prices before you order.">
   <meta name="twitter:image" content="https://vpsvector.com/og/compare.png">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/comparison.css">
   <script defer src="/compare.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AWS Lightsail Linux · IPv6 (1 mo)", "url": "https://vpsvector.com/deals/aws-lightsail/"}, {"@type": "ListItem", "position": 2, "name": "Alibaba Cloud SAS · Hong Kong (1 mo)", "url": "https://vpsvector.com/deals/alibaba-cloud/"}, {"@type": "ListItem", "position": 3, "name": "DigitalOcean Basic Regular (1 mo)", "url": "https://www.digitalocean.com/pricing/droplets"}, {"@type": "ListItem", "position": 4, "name": "OVHcloud VPS-1 · US (1 mo)", "url": "https://vpsvector.com/deals/ovhcloud/"}, {"@type": "ListItem", "position": 5, "name": "AWS Lightsail Linux · 512 MB (1 mo)", "url": "https://vpsvector.com/deals/aws-lightsail/"}, {"@type": "ListItem", "position": 6, "name": "Hetzner CPX02 · Helsinki (1 mo)", "url": "https://vpsvector.com/deals/hetzner/"}, {"@type": "ListItem", "position": 7, "name": "DigitalOcean Basic Regular (1 mo)", "url": "https://www.digitalocean.com/pricing/droplets"}, {"@type": "ListItem", "position": 8, "name": "IONOS VPS S+ (1 mo)", "url": "https://vpsvector.com/deals/ionos/"}, {"@type": "ListItem", "position": 9, "name": "AWS Lightsail Linux · 1 GB (1 mo)", "url": "https://vpsvector.com/deals/aws-lightsail/"}, {"@type": "ListItem", "position": 10, "name": "Atlantic.Net G3.2GB · Linux (1 mo)", "url": "https://vpsvector.com/deals/atlantic-net/"}, {"@type": "ListItem", "position": 11, "name": "ScalaHosting Managed Build #1 (12 mo)", "url": "https://vpsvector.com/deals/scalahosting/"}, {"@type": "ListItem", "position": 12, "name": "ScalaHosting Managed Build #1 (1 mo)", "url": "https://vpsvector.com/deals/scalahosting/"}]}</script>
 </head>
@@ -43,15 +44,29 @@
       <div><h1>VPS price comparison</h1><p>Compare VPS prices by RAM, public IPv4 and billing term. Check regional limits, annual commitments and renewal prices before you order.</p></div>
       <div class="verified"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg> Checked <time datetime="2026-12-20">Dec 20, 2026</time></div>
     </div>
-    <form id="filters" hidden>
-  <label>Minimum RAM
-    <select name="memory"><option value="0">Any size</option><option value="1">1 GB</option><option value="2">2 GB</option><option value="4">4 GB</option></select>
-  </label>
-  <label><input type="checkbox" name="ipv4"> IPv4 included</label>
-  <label><input type="checkbox" name="monthly"> Hide annual offers</label>
-  <button type="reset">Reset</button>
-  <output aria-live="polite"></output>
-</form>
+    <div class="compare-tools">
+  <nav class="compare-presets" aria-label="Quick filters">
+    <a href="?ipv4=1">Public IPv4</a>
+    <a href="?monthly=1">Pay monthly</a>
+    <a href="?memory=4">At least 4 GB RAM</a>
+  </nav>
+  <noscript><p>Enable JavaScript to filter the verified plans below.</p></noscript>
+  <section class="compare-result" aria-label="Verified price summary" role="status" hidden>
+    <h2 class="compare-result-heading">Lowest verified rate</h2>
+    <p class="compare-result-count"></p>
+    <p class="compare-result-price"></p>
+    <p class="compare-result-plan"></p>
+    <p class="compare-result-billing"></p>
+  </section>
+  <form id="filters" aria-label="Refine filters" hidden>
+    <label>Minimum RAM
+      <select name="memory"><option value="0">Any size</option><option value="1">1 GB</option><option value="2">2 GB</option><option value="4">4 GB</option></select>
+    </label>
+    <label><input type="checkbox" name="ipv4"> Public IPv4</label>
+    <label><input type="checkbox" name="monthly"> Monthly billing</label>
+    <button type="reset">Clear filters</button>
+  </form>
+</div>
 <div class="table-frame">
   <table role="table" aria-label="VPS price comparison">
     <thead role="rowgroup"><tr role="row">
@@ -59,73 +74,73 @@
       <th scope="col">RAM</th><th scope="col">CPU</th><th scope="col">Storage</th>
       <th scope="col">Traffic / speed</th><th scope="col">IPv4</th><th scope="col">Pricing</th>
     </tr></thead>
-    <tbody role="rowgroup"><tr role="row" data-gb="0.512" data-term="1" data-ipv4="IPv6 only">
+    <tbody role="rowgroup"><tr role="row" data-gb="0.512" data-term="1" data-ipv4="IPv6 only" data-monthly="1" data-verified-price="$3.50" data-plan-label="AWS Lightsail · Linux · IPv6" data-billing="Monthly pricing. No annual prepayment.">
        <th scope="row" role="rowheader"><a href="/deals/aws-lightsail/">AWS Lightsail</a><small>Linux · IPv6</small></th>
        <td role="cell" class="price">$3.50<small class="monthly">Monthly</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>512 MB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>2</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>20 GB</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>1 TB</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>IPv6 only</td>
        <td role="cell" class="source-cell"><a href="https://aws.amazon.com/lightsail/pricing/" aria-label="Official pricing for AWS Lightsail Linux · IPv6">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="0.536870912" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="0.536870912" data-term="1" data-ipv4="Included" data-monthly="1" data-verified-price="$4.00" data-plan-label="Alibaba Cloud · SAS · Hong Kong" data-billing="Monthly pricing. No annual prepayment.">
        <th scope="row" role="rowheader"><a href="/deals/alibaba-cloud/">Alibaba Cloud</a><small>SAS · Hong Kong</small></th>
        <td role="cell" class="price">$4.00<small class="monthly">Monthly</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>0.5 GiB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>2</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>20 GiB</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>Up to 200 Mbps</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://www.alibabacloud.com/en/product/swas" aria-label="Official pricing for Alibaba Cloud SAS · Hong Kong">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="0.536870912" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="0.536870912" data-term="1" data-ipv4="Included" data-monthly="1" data-verified-price="$4.00" data-plan-label="DigitalOcean · Basic Regular" data-billing="Monthly pricing. No annual prepayment.">
        <th scope="row" role="rowheader">DigitalOcean<small>Basic Regular</small></th>
        <td role="cell" class="price">$4.00<small class="monthly">Monthly</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>512 MiB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>1</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>10 GiB</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>500 GiB</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://www.digitalocean.com/pricing/droplets" aria-label="Official pricing for DigitalOcean Basic Regular">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="4.0" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="4.0" data-term="1" data-ipv4="Included" data-monthly="0" data-verified-price="$4.54" data-plan-label="OVHcloud · VPS-1 · US" data-billing="Starting price. Confirm the billing term and upfront total at checkout.">
        <th scope="row" role="rowheader"><a href="/deals/ovhcloud/">OVHcloud</a><small>VPS-1 · US</small></th>
        <td role="cell" class="price">$4.54<small class="terms">Starting price</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>4 GB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>2</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>40 GB SSD NVMe</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>Unlimited · 500 Mbps</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://us.ovhcloud.com/vps/" aria-label="Official pricing for OVHcloud VPS-1 · US">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="0.5" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="0.5" data-term="1" data-ipv4="Included" data-monthly="1" data-verified-price="$5.00" data-plan-label="AWS Lightsail · Linux · 512 MB" data-billing="Monthly pricing. No annual prepayment.">
        <th scope="row" role="rowheader"><a href="/deals/aws-lightsail/">AWS Lightsail</a><small>Linux · 512 MB</small></th>
        <td role="cell" class="price">$5.00<small class="monthly">Monthly</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>0.5 GB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>2</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>20 GB</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>1 TB</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://aws.amazon.com/lightsail/pricing/" aria-label="Official pricing for AWS Lightsail Linux · 512 MB">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="1.0" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="1.0" data-term="1" data-ipv4="Included" data-monthly="0" data-verified-price="€5.49" data-plan-label="Hetzner · CPX02 · Helsinki" data-billing="Price excludes VAT. Check the payable total at checkout.">
        <th scope="row" role="rowheader"><a href="/deals/hetzner/">Hetzner</a><small>CPX02 · Helsinki</small></th>
        <td role="cell" class="price">€5.49<small class="terms">≈ $5.88 excl. VAT</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>1 GB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>1</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>20 GB NVMe</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>20 TB</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://www.hetzner.com/cloud/regular-performance/" aria-label="Official pricing for Hetzner CPX02 · Helsinki">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="1.073741824" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="1.073741824" data-term="1" data-ipv4="Included" data-monthly="1" data-verified-price="$6.00" data-plan-label="DigitalOcean · Basic Regular" data-billing="Monthly pricing. No annual prepayment.">
        <th scope="row" role="rowheader">DigitalOcean<small>Basic Regular</small></th>
        <td role="cell" class="price">$6.00<small class="monthly">Monthly</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>1 GiB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>1</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>25 GiB</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>1,000 GiB</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://www.digitalocean.com/pricing/droplets" aria-label="Official pricing for DigitalOcean Basic Regular">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="2.0" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="2.0" data-term="1" data-ipv4="Included" data-monthly="1" data-verified-price="$6.00" data-plan-label="IONOS · VPS S+" data-billing="Monthly pricing. No annual prepayment.">
        <th scope="row" role="rowheader"><a href="/deals/ionos/">IONOS</a><small>VPS S+</small></th>
        <td role="cell" class="price">$6.00<small class="monthly">Monthly</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>2 GB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>1</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>60 GB NVMe</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>Unlimited · 1 Gbps</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://www.ionos.com/servers/vps" aria-label="Official pricing for IONOS VPS S+">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="1.0" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="1.0" data-term="1" data-ipv4="Included" data-monthly="1" data-verified-price="$7.00" data-plan-label="AWS Lightsail · Linux · 1 GB" data-billing="Monthly pricing. No annual prepayment.">
        <th scope="row" role="rowheader"><a href="/deals/aws-lightsail/">AWS Lightsail</a><small>Linux · 1 GB</small></th>
        <td role="cell" class="price">$7.00<small class="monthly">Monthly</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>1 GB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>2</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>40 GB</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>2 TB</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://aws.amazon.com/lightsail/pricing/" aria-label="Official pricing for AWS Lightsail Linux · 1 GB">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="2.0" data-term="1" data-ipv4="Included">
+<tr role="row" data-gb="2.0" data-term="1" data-ipv4="Included" data-monthly="0" data-verified-price="$10.00" data-plan-label="Atlantic.Net · G3.2GB · Linux" data-billing="Usage-based billing. The displayed rate is a monthly equivalent.">
        <th scope="row" role="rowheader"><a href="/deals/atlantic-net/">Atlantic.Net</a><small>G3.2GB · Linux</small></th>
        <td role="cell" class="price">$10.00<small class="terms">On demand</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>2GB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>1</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>50GB SSD</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>3 TB</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Included</td>
        <td role="cell" class="source-cell"><a href="https://www.atlantic.net/vps-hosting/" aria-label="Official pricing for Atlantic.Net G3.2GB · Linux">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="4.0" data-term="12" data-ipv4="Unconfirmed">
+<tr role="row" data-gb="4.0" data-term="12" data-ipv4="Unconfirmed" data-monthly="0" data-verified-price="$23.96" data-plan-label="ScalaHosting · Managed Build #1" data-billing="Annual prepayment. $287.52 for the first year at the listed rate. Renews at $54.95/mo.">
        <th scope="row" role="rowheader"><a href="/deals/scalahosting/">ScalaHosting</a><small>Managed Build #1</small></th>
        <td role="cell" class="price">$23.96<small class="terms">Annual · renews at $54.95/mo</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>4 GB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>2</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>50 GB NVMe SSD</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>Unmetered</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Unconfirmed</td>
        <td role="cell" class="source-cell"><a href="https://www.scalahosting.com/managed-cloud-hosting.html" aria-label="Official pricing for ScalaHosting Managed Build #1">Source <span aria-hidden="true">↗</span></a></td>
      </tr>
-<tr role="row" data-gb="4.0" data-term="1" data-ipv4="Unconfirmed">
+<tr role="row" data-gb="4.0" data-term="1" data-ipv4="Unconfirmed" data-monthly="1" data-verified-price="$54.95" data-plan-label="ScalaHosting · Managed Build #1" data-billing="Monthly pricing. No annual prepayment.">
        <th scope="row" role="rowheader"><a href="/deals/scalahosting/">ScalaHosting</a><small>Managed Build #1</small></th>
        <td role="cell" class="price">$54.95<small class="monthly">Monthly</small></td>
        <td role="cell" class="spec"><span aria-hidden="true">RAM</span>4 GB</td><td role="cell" class="spec"><span aria-hidden="true">CPU</span>2</td><td role="cell" class="spec"><span aria-hidden="true">Storage</span>50 GB NVMe SSD</td><td role="cell" class="spec"><span aria-hidden="true">Traffic / speed</span>Unmetered</td><td role="cell" class="spec"><span aria-hidden="true">IPv4</span>Unconfirmed</td>
@@ -136,7 +151,7 @@
 <p class="fine">USD unless marked €. Euro prices use <a href="https://api.frankfurter.dev/v1/latest?base=EUR&amp;symbols=USD">€1 ≈ $1.0704 on 2026-12-18</a> for sorting. Taxes may vary.</p>
         <section class="reading">
           <h2>VPS pricing comparison by billing term</h2>
-        <p>For a short project, hide annual offers. ScalaHosting’s first-year price is a monthly equivalent billed for twelve months. Check the upfront total and renewal cost. OVHcloud quotes a starting rate, so confirm the contract length at checkout.</p>
+        <p>For a short project, choose Monthly billing for plans with a verified monthly rate and no annual prepayment. ScalaHosting’s first-year price is a monthly equivalent billed for twelve months. OVHcloud quotes a starting rate, so confirm the contract length and upfront total at checkout.</p>
           <h2>VPS hosting comparison by workload</h2>
           <p>For a public website, filter for IPv4 and set the minimum RAM your application needs. For file delivery, compare the amount of data included in TB with the speed limit in Mbps or Gbps. An unlimited transfer plan can still have a speed limit.</p>
           <p>This VPS comparison keeps the original memory units. Filters use decimal GB, so 1 GiB is about 1.07 GB. CPU counts refer to virtual cores and do not measure performance.</p>
