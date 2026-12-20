@@ -50,12 +50,13 @@ class SiteTests(unittest.TestCase):
         cls.paths = {urlsplit(url).path for url in cls.urls}
 
     def test_sitemap_pages_and_internal_links(self):
-        self.assertEqual(len(self.paths), 18)
-        self.assertEqual(len(self.urls), 18)
+        self.assertEqual(len(self.paths), 19)
+        self.assertEqual(len(self.urls), 19)
         self.assertIn("/", self.paths)
         self.assertIn("/compare", self.paths)
         self.assertIn("/privacy", self.paths)
         self.assertIn("/imprint", self.paths)
+        self.assertIn("/methodology", self.paths)
         self.assertNotIn("/index.html", self.paths)
         titles = set()
         for path in self.paths:
@@ -74,7 +75,12 @@ class SiteTests(unittest.TestCase):
             titles.add(re.search("<title>(.*?)</title>", html)[1])
             for link in re.findall(r'(?:href|src)="(/[^"]*)"', html):
                 self.assertTrue(link in self.paths or (DIST / link[1:]).is_file(), link)
-        self.assertEqual(len(titles), 18)
+        self.assertEqual(len(titles), 19)
+
+    def test_adsense_seller_record(self):
+        publisher = scraper.parse_config(build.CONFIG_PATH)["site"]["adsense_publisher"]
+        self.assertEqual((DIST / "ads.txt").read_text(encoding="utf-8"),
+                         f"google.com, {publisher}, DIRECT, f08c47fec0942fa0\n")
 
     def test_price_order_and_coverage(self):
         snapshot = json.loads((DIST / "prices.json").read_bytes())

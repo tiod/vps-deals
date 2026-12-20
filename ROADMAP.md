@@ -1,5 +1,9 @@
 # VPSVector
 
+## 2026-12-20
+
+The comparison methodology documents source checks, billing examples, network limits and corrections. The privacy policy covers future Google display ads. The site generator publishes the verified AdSense publisher's seller record at /ads.txt. AdSense account and site review determine when display advertising can begin.
+
 ## 2026-12-18
 
 The site generator publishes a privacy policy and operator contact page with links in the shared footer. Verify both pages on the production domain before submitting publisher applications. Keep the provider links direct while affiliate offers are under review.
