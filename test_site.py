@@ -82,6 +82,20 @@ class SiteTests(unittest.TestCase):
         self.assertEqual((DIST / "ads.txt").read_text(encoding="utf-8"),
                          f"google.com, {publisher}, DIRECT, f08c47fec0942fa0\n")
 
+    def test_comparison_ad_is_labeled_and_limited_to_compare(self):
+        site = scraper.parse_config(build.CONFIG_PATH)["site"]
+        for page in DIST.rglob("*.html"):
+            html = page.read_text(encoding="utf-8")
+            slots = re.findall(r'<aside[^>]*aria-labelledby="comparison-ad-title">.*?</aside>', html, re.S)
+            if site.get("comparison_ad_url") and page == DIST / "compare.html":
+                self.assertEqual(len(slots), 1)
+                self.assertIn("Advertisement", slots[0])
+                self.assertIn("may earn a commission", slots[0])
+                url = build.clean(site["comparison_ad_url"])
+                self.assertIn(f'href="{url}" rel="sponsored nofollow"', slots[0])
+            else:
+                self.assertFalse(slots, page)
+
     def test_price_order_and_coverage(self):
         snapshot = json.loads((DIST / "prices.json").read_bytes())
         self.assertEqual(len(snapshot["plans"]), 12)
