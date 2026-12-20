@@ -22,6 +22,9 @@ ILANG
 ::FACT{key:subheading|value:Compare the lowest monthly rates we track across $providers providers.}
 ::FACT{key:comparison_title|value:VPS price comparison}
 ::FACT{key:comparison_description|value:Compare VPS prices by RAM, public IPv4 and billing term. Check regional limits, annual commitments and renewal prices before you order.}
+::FACT{key:comparison_ad_title|value:is*hosting US VPS}
+::FACT{key:comparison_ad_description|value:Explore virtual servers in U.S. data centers and choose a location for your workload.}
+::FACT{key:comparison_ad_url|value:https://xcdus.com/g/t7pdcms1vhac468080a1f6378a678b/?ulp=https%3A%2F%2Fishosting.com%2Fen%2Fvps%2Fus}
 ::FACT{key:deal_title|value:VPS pricing and plan details}
 ::FACT{key:provider_title|value:VPS hosting guide}
 ::FACT{key:home_guide_title|value:Choosing a cheap VPS}
