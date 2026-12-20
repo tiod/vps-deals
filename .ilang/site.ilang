@@ -19,7 +19,7 @@ ILANG
 ::FACT{key:title|value:Cheap VPS Hosting – Prices & Specs from $providers Providers}
 ::FACT{key:description|value:Find a cheap VPS with published monthly prices from $providers providers. Check RAM, CPU, storage, traffic, IPv4 and billing terms against official sources.}
 ::FACT{key:headline|value:Cheap VPS hosting}
-::FACT{key:subheading|value:Compare the lowest monthly rates we track across $providers providers.}
+::FACT{key:subheading|value:Compare the lowest monthly rates we track across $providers providers, with billing terms and public IPv4 shown for each plan.}
 ::FACT{key:comparison_title|value:VPS price comparison}
 ::FACT{key:comparison_description|value:Compare VPS prices by RAM, public IPv4 and billing term. Check regional limits, annual commitments and renewal prices before you order.}
 ::FACT{key:comparison_ad_title|value:is*hosting US VPS}
@@ -32,12 +32,12 @@ ILANG
 ::FACT{key:comparison_tool_ad_cta|value:View Parallels Desktop}
 ::FACT{key:comparison_tool_ad_url|value:https://ficca2021.com/g/5ermu17f1nac468080a1ad29faedc4/?ulp=https%3A%2F%2Fwww.parallels.com%2Fproducts%2Fdesktop%2F}
 ::FACT{key:provider_title|value:VPS hosting guide}
-::FACT{key:home_guide_title|value:Choosing a cheap VPS}
+::FACT{key:home_guide_title|value:Does a cheap VPS need public IPv4?}
 ::FACT{key:home_method_title|value:How we check prices}
 ::FACT{key:home_links|value:Select a provider for plan details or open the official source to check the price. Compare all plans for more billing options and DigitalOcean prices.}
 ::FACT{key:home_cta|value:Compare all}
 ::FACT{key:home_note|value:Prices come from the linked provider pages. We exclude trial credits and one-time coupons. Annual rates show the monthly equivalent for the first year, paid upfront.}
-::FACT{key:home_guide|value:If your app needs a public IPv4 address, start with the IPv4 column. A server that only supports IPv6 can cost less, but IPv4-only visitors will need a gateway.}
+::FACT{key:home_guide|value:Choose a VPS with public IPv4 if visitors or services must connect over IPv4. An IPv6-only plan can be enough when every client can reach it over IPv6, or when an IPv4-capable proxy handles incoming traffic.}
 ::FACT{key:operator_name|value:Junhong Chen}
 ::FACT{key:operator_email|value:laiagvsvsbankzkzjsj7262@gmail.com}
 ::FACT{key:privacy_updated|value:2026-12-20}

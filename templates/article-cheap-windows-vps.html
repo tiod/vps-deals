@@ -1,0 +1,26 @@
+<article class="reading article" aria-labelledby="windows-cost">
+  <h2 id="windows-cost">The Windows price difference at three sizes</h2>
+  <p>We paired the public-IPv4 general-purpose plans on the <a href="https://aws.amazon.com/lightsail/pricing/">official Lightsail pricing page</a>. Each pair has the same listed RAM, vCPU count, disk size and transfer allowance. We used published monthly prices in USD on December 20, 2026, without trial credits, taxes or optional services. These are published specs. We did not benchmark the servers.</p>
+  <figure>
+    <img src="/windows-vps-bill.webp" width="1200" height="740" alt="Lightsail monthly cost at 1 GB, 2 GB and 4 GB RAM. Windows costs $14, $22 and $44. The paired Linux plans cost $7, $12 and $24." fetchpriority="high">
+    <figcaption>Windows adds $7, $10 or $20 per month to these three paired plans. Over 12 months, the difference is $84, $120 or $240.</figcaption>
+  </figure>
+  <p>At 1 GB, the Windows and Linux pairs list 2 vCPUs, 40 GB of SSD storage and 2 TB of transfer. Moving the Windows plan from 1 GB to 2 GB raises the annual total from $168 to $264. Moving from 2 GB to 4 GB raises it to $528. Compare those increments with what your application needs during Windows updates and normal use.</p>
+  <h2>Work backward from your first-year budget</h2>
+  <p>Say you have $300 for a full year. The monthly ceiling is $25 before tax. The 2 GB Windows example uses $264, leaving $36 for the entire year. If your backup costs $4 a month, the total reaches $312 and misses the budget by $12. The backup amount is an example, so replace it with the price in your own cart.</p>
+  <p>If a provider lists $18 a month for compute and adds $9 for Windows, the annual total is $324 before tax. A $25 budget has room for at most a $7 monthly license on that $18 plan, and any recurring extra reduces that room. <a href="https://docs.vultr.com/support/platform/billing/is-a-windows-license-included-in-the-monthly-price">Vultr’s billing documentation</a> is an example of a provider that quotes licensing separately.</p>
+  <figure>
+    <img src="/windows-vps-checkout.webp" width="1200" height="740" alt="First-year budget example. A $22 monthly Windows bundle plus $4 monthly backups equals $26 per month or $312 per year." loading="lazy">
+    <figcaption>Use the payable Windows price in your calculation. Add a separate license only if the provider bills it separately.</figcaption>
+  </figure>
+  <h2>Questions to resolve at checkout</h2>
+  <details>
+    <summary>Does a Windows evaluation image include an ongoing license?</summary>
+    <p>Ask whether the image is an evaluation and what the provider charges after the evaluation ends. If you must bring your own license, confirm that it covers the provider’s environment and your intended use before you count it as part of your budget.</p>
+  </details>
+  <details>
+    <summary>What is due today, and what renews next year?</summary>
+    <p>Write down the amount due, the period it covers and the renewal rate. A monthly equivalent attached to a prepaid annual term belongs in the first-year total as its full upfront charge.</p>
+  </details>
+  <p><a href="/compare">Compare the general VPS catalog</a> or <a href="/methodology">see how we verify prices</a>.</p>
+</article>

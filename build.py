@@ -320,6 +320,12 @@ def main():
     base = site["domain"].rstrip("/")
     brand, niche = site["brand"], site["niche"]
     guides = json.loads((TEMPLATE_DIR / "guides.json").read_text(encoding="utf-8"))
+    articles = json.loads((TEMPLATE_DIR / "articles.json").read_text(encoding="utf-8"))
+    slugs = {article["slug"] for article in articles}
+    if len(slugs) != len(articles) or len({article["keyword"] for article in articles}) != len(articles):
+        raise ValueError("Duplicate article slug or target keyword")
+    if any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) for slug in slugs):
+        raise ValueError("Invalid article slug")
     snapshot = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     checked = datetime.fromisoformat(snapshot["generated_at"])
     fx = snapshot["eur_usd"]
@@ -404,12 +410,27 @@ def main():
     for key in ("title", "description", "subheading"):
         site[key] = site[key].replace("$providers", str(len(featured)))
     home = table(featured, snapshot, clean(site["headline"]))
+    guide_links = "".join(
+        f'<li><a href="/guides/{article["slug"]}/">{clean(article["title"])}</a></li>'
+        for article in sorted(articles, key=lambda article: article["updated"], reverse=True)
+    )
     home += load_template("index.html").substitute(
-        copy, count=len(live), fx_note=facts, ad=affiliate_ad("comparison_ad", "home-ad-title"))
+        copy, count=len(live), fx_note=facts, ad=affiliate_ad("comparison_ad", "home-ad-title"),
+        guide_links=f'<h2>Buying guides</h2><ul>{guide_links}</ul>' if guide_links else "")
     page("/", site["title"], site["headline"],
          site["subheading"], site["description"], home, "index", [links(featured)], featured)
     compare = load_template("filters.html").substitute() + table(live, snapshot, clean(site["comparison_title"]))
-    compare += load_template("compare.html").substitute(fx_note=facts)
+    windows_guide = ""
+    if "cheap-windows-vps" in slugs:
+        windows_guide = """<h2>How do Windows licenses change the bill?</h2>
+          <p>Check whether Windows is included before comparing a Windows plan with a Linux rate.</p>
+          <figure class="cost-figure">
+            <img src="/windows-vps-checkout.webp" width="1200" height="740"
+              alt="Example: a $22 monthly Windows bundle plus $4 monthly backups totals $312 for the first year."
+              loading="lazy">
+            <figcaption><a href="/guides/cheap-windows-vps/">See the Windows VPS first-year cost breakdown</a>.</figcaption>
+          </figure>"""
+    compare += load_template("compare.html").substitute(fx_note=facts, windows_guide=windows_guide)
     for placement in ("comparison_ad", "comparison_tool_ad"):
         compare += affiliate_ad(placement, placement.replace("_", "-") + "-title")
     page("/compare", site["comparison_title"], site["comparison_title"], site["comparison_description"],
@@ -468,6 +489,23 @@ def main():
         schema = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": base + path}
         page(path, title, title, description, description, content, slug, [schema], [],
              updated=datetime.fromisoformat(updated_on).date())
+
+    for article in articles:
+        slug = article["slug"]
+        path = f"/guides/{slug}/"
+        title = article["title"]
+        updated = datetime.fromisoformat(article["updated"]).date()
+        content = (TEMPLATE_DIR / f"article-{slug}.html").read_text(encoding="utf-8")
+        for image in article["images"]:
+            if not re.fullmatch(r"[a-z0-9-]+\.webp", image):
+                raise ValueError(f"Invalid article image name: {image}")
+            shutil.copyfile(TEMPLATE_DIR / image, SITE_DIR / image)
+        schema = {"@context": "https://schema.org", "@type": "Article", "headline": title,
+                  "url": base + path, "description": article["description"],
+                  "datePublished": article["published"], "dateModified": updated.isoformat(),
+                  "author": {"@type": "Organization", "name": brand, "url": base + "/"}}
+        page(path, title, title, article["answer"], article["description"], content,
+             "guide-" + slug, [schema], [], updated=updated)
 
     for asset in ("style.css", "compare.js"):
         shutil.copyfile(TEMPLATE_DIR / asset, SITE_DIR / asset)

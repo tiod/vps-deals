@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "cheap-windows-vps",
+    "keyword": "cheap windows vps",
+    "title": "Cheap Windows VPS: What Will the First Year Cost?",
+    "description": "Calculate a cheap Windows VPS bill after licensing. Compare published Linux and Windows rates, then use a first-year budget check before ordering.",
+    "answer": "Start with the price of the Windows image. At 4 GB RAM, AWS Lightsail lists $44 per month for Windows versus $24 for Linux on otherwise matching published specifications. That is a $240 difference over 12 months before tax and optional charges.",
+    "published": "2026-12-20",
+    "updated": "2026-12-20",
+    "images": ["windows-vps-bill.webp", "windows-vps-checkout.webp"]
+  }
+]
