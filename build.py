@@ -397,11 +397,17 @@ def main():
          site["subheading"], site["description"], home, "index", [links(featured)], featured)
     compare = load_template("filters.html").substitute() + table(live, snapshot, clean(site["comparison_title"]))
     compare += load_template("compare.html").substitute(fx_note=facts)
-    if ad_url := site.get("comparison_ad_url"):
+    for placement in ("comparison_ad", "comparison_tool_ad"):
+        ad_url = site.get(f"{placement}_url")
+        if not ad_url:
+            continue
         target = urlsplit(ad_url)
         if target.scheme != "https" or not target.hostname or target.username is not None:
             raise ValueError("Invalid comparison advertisement URL")
-        compare += load_template("compare-ad.html").substitute(copy)
+        compare += load_template("compare-ad.html").substitute(
+            ad_heading_id=placement.replace("_", "-") + "-title",
+            ad_title=copy[f"{placement}_title"], ad_description=copy[f"{placement}_description"],
+            ad_url=copy[f"{placement}_url"], ad_cta=copy[f"{placement}_cta"])
     page("/compare", site["comparison_title"], site["comparison_title"], site["comparison_description"],
          site["comparison_description"], compare, "compare", [links(live)], live)
 
