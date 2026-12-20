@@ -389,25 +389,29 @@ def main():
         return item_list_json_ld([(p["title"], p["source_url"] if p["comparison_only"]
                                   else base + deal_path(p["slug"])) for p in rows])
 
+    def affiliate_ad(placement, heading_id):
+        ad_url = site.get(f"{placement}_url")
+        if not ad_url:
+            return ""
+        target = urlsplit(ad_url)
+        if target.scheme != "https" or not target.hostname or target.username is not None:
+            raise ValueError("Invalid affiliate advertisement URL")
+        return load_template("compare-ad.html").substitute(
+            ad_heading_id=heading_id,
+            ad_title=copy[f"{placement}_title"], ad_description=copy[f"{placement}_description"],
+            ad_url=copy[f"{placement}_url"], ad_cta=copy[f"{placement}_cta"])
+
     for key in ("title", "description", "subheading"):
         site[key] = site[key].replace("$providers", str(len(featured)))
     home = table(featured, snapshot, clean(site["headline"]))
-    home += load_template("index.html").substitute(copy, count=len(live), fx_note=facts)
+    home += load_template("index.html").substitute(
+        copy, count=len(live), fx_note=facts, ad=affiliate_ad("comparison_ad", "home-ad-title"))
     page("/", site["title"], site["headline"],
          site["subheading"], site["description"], home, "index", [links(featured)], featured)
     compare = load_template("filters.html").substitute() + table(live, snapshot, clean(site["comparison_title"]))
     compare += load_template("compare.html").substitute(fx_note=facts)
     for placement in ("comparison_ad", "comparison_tool_ad"):
-        ad_url = site.get(f"{placement}_url")
-        if not ad_url:
-            continue
-        target = urlsplit(ad_url)
-        if target.scheme != "https" or not target.hostname or target.username is not None:
-            raise ValueError("Invalid comparison advertisement URL")
-        compare += load_template("compare-ad.html").substitute(
-            ad_heading_id=placement.replace("_", "-") + "-title",
-            ad_title=copy[f"{placement}_title"], ad_description=copy[f"{placement}_description"],
-            ad_url=copy[f"{placement}_url"], ad_cta=copy[f"{placement}_cta"])
+        compare += affiliate_ad(placement, placement.replace("_", "-") + "-title")
     page("/compare", site["comparison_title"], site["comparison_title"], site["comparison_description"],
          site["comparison_description"], compare, "compare", [links(live)], live)
 

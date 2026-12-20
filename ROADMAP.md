@@ -2,7 +2,7 @@
 
 ## 2026-12-20
 
-Admitad approved the VPSVector ad space for is*hosting. The comparison page keeps a labeled US VPS placement below the comparison content, with a commission disclosure and an official deep link to the advertiser's US VPS page.
+Admitad approved the VPSVector ad space for is*hosting. The homepage displays the labeled US VPS placement below the price table and the compare button. The comparison page keeps the same placement below the comparison content. Both use the approved link and commission disclosure.
 
 Admitad also activated Parallels WW for VPSVector. The comparison page includes a labeled Parallels Desktop for Mac placement for readers testing Linux setups locally, with the verified product deep link and a commission disclosure.
 

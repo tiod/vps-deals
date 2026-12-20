@@ -82,24 +82,29 @@ class SiteTests(unittest.TestCase):
         self.assertEqual((DIST / "ads.txt").read_text(encoding="utf-8"),
                          f"google.com, {publisher}, DIRECT, f08c47fec0942fa0\n")
 
-    def test_comparison_ads_are_labeled_and_limited_to_compare(self):
+    def test_affiliate_ads_are_labeled_and_limited_to_home_and_compare(self):
         site = scraper.parse_config(build.CONFIG_PATH)["site"]
-        expected = {
-            placement.replace("_", "-") + "-title": site[f"{placement}_url"]
-            for placement in ("comparison_ad", "comparison_tool_ad") if site.get(f"{placement}_url")
+        placements = {
+            "index.html": {"home-ad-title": site.get("comparison_ad_url")},
+            "compare.html": {
+                "comparison-ad-title": site.get("comparison_ad_url"),
+                "comparison-tool-ad-title": site.get("comparison_tool_ad_url"),
+            },
         }
         for page in DIST.rglob("*.html"):
             html = page.read_text(encoding="utf-8")
-            slots = re.findall(r'<aside[^>]*aria-labelledby="(comparison-(?:tool-)?ad-title)">(.*?)</aside>', html, re.S)
-            if page != DIST / "compare.html":
-                self.assertFalse(slots, page)
-                continue
-            self.assertCountEqual([heading for heading, _ in slots], expected)
+            expected = {
+                heading: url for heading, url in placements.get(page.relative_to(DIST).as_posix(), {}).items()
+                if url
+            }
+            slots = re.findall(r'<aside[^>]*aria-labelledby="([^"]+-ad-title)">(.*?)</aside>', html, re.S)
+            self.assertCountEqual([heading for heading, _ in slots], expected, page)
             for heading, slot in slots:
                 self.assertIn("Advertisement", slot)
                 self.assertIn("may earn a commission", slot)
                 url = build.clean(expected[heading])
                 self.assertIn(f'href="{url}" rel="sponsored nofollow"', slot)
+                self.assertLess(html.index("</table>"), html.index(f'aria-labelledby="{heading}"'))
 
     def test_price_order_and_coverage(self):
         snapshot = json.loads((DIST / "prices.json").read_bytes())
