@@ -442,18 +442,23 @@ def main():
         page(guide, title, title, notes["summary"], notes["summary"], content,
              "provider-" + guide.split("/")[-1], [service], [])
 
-    policy_date = datetime.fromisoformat(site["privacy_updated"]).date()
-    for slug, title, description in (
-        ("privacy", "Privacy policy", "How VPSVector uses site data and how to contact us about your privacy."),
-        ("imprint", "Site operator", "Who operates VPSVector and how to reach them."),
+    for slug, title, description, updated_on in (
+        ("methodology", "How we compare VPS plans", "How VPSVector verifies prices, compares bills, and handles corrections.", site["methodology_updated"]),
+        ("privacy", "Privacy policy", "How VPSVector uses site data and how to contact us about your privacy.", site["privacy_updated"]),
+        ("imprint", "Site operator", "Who operates VPSVector and how to reach them.", site["imprint_updated"]),
     ):
         path = "/" + slug
         content = load_template(slug + ".html").substitute(copy)
         schema = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": base + path}
-        page(path, title, title, description, description, content, slug, [schema], [], updated=policy_date)
+        page(path, title, title, description, description, content, slug, [schema], [],
+             updated=datetime.fromisoformat(updated_on).date())
 
     for asset in ("style.css", "compare.js"):
         shutil.copyfile(TEMPLATE_DIR / asset, SITE_DIR / asset)
+    adsense_publisher = site["adsense_publisher"]
+    if not re.fullmatch(r"pub-[0-9]{16}", adsense_publisher):
+        raise ValueError("Invalid AdSense publisher ID")
+    write(SITE_DIR / "ads.txt", f"google.com, {adsense_publisher}, DIRECT, f08c47fec0942fa0\n")
     write(SITE_DIR / "prices.json", json.dumps({"verified_on": checked.date().isoformat(),
           "eur_usd": fx, "plans": plans}, ensure_ascii=False, indent=2) + "\n")
     write(SITE_DIR / "_redirects", redirects())

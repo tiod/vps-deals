@@ -32,7 +32,10 @@ ILANG
 ::FACT{key:home_guide|value:If your app needs a public IPv4 address, start with the IPv4 column. A server that only supports IPv6 can cost less, but IPv4-only visitors will need a gateway.}
 ::FACT{key:operator_name|value:Junhong Chen}
 ::FACT{key:operator_email|value:laiagvsvsbankzkzjsj7262@gmail.com}
-::FACT{key:privacy_updated|value:2026-12-18}
+::FACT{key:privacy_updated|value:2026-12-20}
+::FACT{key:methodology_updated|value:2026-12-20}
+::FACT{key:imprint_updated|value:2026-12-18}
+::FACT{key:adsense_publisher|value:pub-4672055308712792}
 
 ::MODULE{FIELDS|title:每条优惠提取什么}
   title price currency discount_percent offer_url valid_until source_url fetched_at
