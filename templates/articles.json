@@ -34,5 +34,23 @@
     "published": "2026-12-20",
     "updated": "2026-12-20",
     "images": ["cloud-vps-three-bills.webp"]
+  },
+  {
+    "slug": "cheap-vps-server-file-transfer",
+    "keyword": "cheap vps server",
+    "title": "Cheap VPS Server for File Transfers: Can 20 GB Fit in 30 Minutes?",
+    "description": "Calculate the sustained speed and monthly allowance needed for 20 GB file transfers. Compare a worked Lightsail bill with an unmetered VPS option.",
+    "answer": "A 20 GB transfer in 30 minutes needs about 89 Mbps of sustained throughput. Receiving and sending that file daily adds up to 1.2 TB in 30 days.",
+    "breakdown": {
+      "caption": "20 GB file transfer budget",
+      "items": [
+        ["One leg in 30 minutes", "89 Mbps"],
+        ["Receive and resend daily", "1.2 TB"],
+        ["Lightsail Ohio, modeled bill ceiling", "$12.50"]
+      ]
+    },
+    "published": "2026-12-21",
+    "updated": "2026-12-21",
+    "images": ["vps-transfer-budget.webp"]
   }
 ]

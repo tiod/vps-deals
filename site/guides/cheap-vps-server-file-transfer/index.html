@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheap VPS Server for File Transfers: Can 20 GB Fit in 30 Minutes? | vpsvector</title>
+  <meta name="description" content="Calculate the sustained speed and monthly allowance needed for 20 GB file transfers. Compare a worked Lightsail bill with an unmetered VPS option.">
+  <link rel="canonical" href="https://vpsvector.com/guides/cheap-vps-server-file-transfer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="vpsvector">
+  <meta property="og:title" content="Cheap VPS Server for File Transfers: Can 20 GB Fit in 30 Minutes? | vpsvector">
+  <meta property="og:description" content="Calculate the sustained speed and monthly allowance needed for 20 GB file transfers. Compare a worked Lightsail bill with an unmetered VPS option.">
+  <meta property="og:url" content="https://vpsvector.com/guides/cheap-vps-server-file-transfer/">
+  <meta property="og:image" content="https://vpsvector.com/og/guide-cheap-vps-server-file-transfer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cheap VPS Server for File Transfers: Can 20 GB Fit in 30 Minutes? | vpsvector">
+  <meta name="twitter:description" content="Calculate the sustained speed and monthly allowance needed for 20 GB file transfers. Compare a worked Lightsail bill with an unmetered VPS option.">
+  <meta name="twitter:image" content="https://vpsvector.com/og/guide-cheap-vps-server-file-transfer.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/reading.css">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cheap VPS Server for File Transfers: Can 20 GB Fit in 30 Minutes?", "url": "https://vpsvector.com/guides/cheap-vps-server-file-transfer/", "description": "Calculate the sustained speed and monthly allowance needed for 20 GB file transfers. Compare a worked Lightsail bill with an unmetered VPS option.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "vpsvector", "url": "https://vpsvector.com/"}}</script>
+</head>
+<body class="story">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="vpsvector home">
+        <svg width="34" height="33" viewBox="0 0 34 33" fill="currentColor" aria-hidden="true">
+          <path d="M0 3h8l9 17 4-8h8L17 33Z"/><path fill="#19a979" d="M15 3h18l-3.3 6H18Z"/>
+        </svg>vpsvector
+      </a>
+      <nav aria-label="Primary">
+        <a href="/">Cheap VPS</a>
+        <a href="#guides">Guides</a>
+        <a href="/compare">Compare</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+
+    <div class="intro">
+      <div><h1>Cheap VPS Server for File Transfers: Can 20 GB Fit in 30 Minutes?</h1><p>A 20 GB transfer in 30 minutes needs about 89 Mbps of sustained throughput. Receiving and sending that file daily adds up to 1.2 TB in 30 days.</p></div>
+      <div class="verified"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg> Updated <time datetime="2026-12-21">Dec 21, 2026</time></div>
+      <div class="bill"><p>20 GB file transfer budget</p><dl><div><dt>One leg in 30 minutes</dt><dd>89 Mbps</dd></div><div><dt>Receive and resend daily</dt><dd>1.2 TB</dd></div><div><dt>Lightsail Ohio, modeled bill ceiling</dt><dd>$12.50</dd></div></dl></div>
+    </div>
+    <article class="reading article" aria-labelledby="transfer-window">
+  <h2 id="transfer-window">Calculate the speed you need</h2>
+  <p>Multiply the file size in decimal GB by 8,000 and divide by the available seconds to get the required throughput in Mbps. For a 20 GB file, 20 × 8,000 ÷ 1,800 is 88.9 Mbps. A connection that sustains 100 Mbps takes about 27 minutes for that leg, leaving just over three minutes for startup, retries, or slowdowns. At 50 Mbps, the same leg takes about 53 minutes.</p>
+  <p>If a relay has to receive the entire file and then send it within one shared half-hour, those two legs move 40 GB and need 178 Mbps on average if both directions run at the same speed. At 100 Mbps in each direction, allow about 54 minutes if they run one after the other. Measure file size divided by elapsed time against the real endpoint before committing to a deadline.</p>
+  <figure>
+    <a href="/vps-transfer-budget.webp" aria-label="View the full-size chart of 30 daily file transfers">
+      <img src="/vps-transfer-budget.webp" width="1200" height="740" alt="Over 30 days, a relay that receives and resends 15 GB daily uses 900 GB. At 20 GB daily it uses 1,200 GB, crossing 1,000 GB at the end of day 25." fetchpriority="high">
+    </a>
+    <figcaption>Two transfers per day. The chart uses decimal GB and excludes retries and all unrelated traffic.</figcaption>
+  </figure>
+  <h2>Calculate a 30-day Lightsail bill</h2>
+  <p>AWS lists its smallest IPv6-only Linux bundle with a $3.50 instance cap and 1 TB of included transfer. Both incoming and outgoing bytes count toward the allowance. For this example, use one instance in Ohio, keep it running all month, and receive 20 GB before resending the same 20 GB over the public Internet each day. AWS publishes the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html">bundle specifications</a> and the <a href="https://aws.amazon.com/lightsail/faq/">allowance and regional overage rates</a>.</p>
+  <p>By day 25 the relay has moved 25 × 40 GB, consuming 1,000 GB. The final five runs each send 20 GB after the allowance is gone. At Ohio’s published $0.09 per GB for excess public outbound traffic, that is 100 × $0.09 or $9.00. Add up to $3.50 for the instance and the modeled total is up to $12.50 before tax, credits, and other traffic or services. The last five uploads into the relay count as traffic and carry no inbound overage charge.</p>
+  <p>Cut the daily payload to 15 GB and the same calculation becomes 30 × 2 × 15 GB = 900 GB. That leaves 100 GB for other counted traffic. Three extra 15 GB round trips would use 90 GB of it. For the original 20 GB workflow, the <a href="https://us.ovhcloud.com/vps/">U.S. OVHcloud VPS-1 listing</a> shows unlimited traffic, a 500 Mbps public port and a $4.54 monthly starting price. Check the order term and measure the actual route before comparing it with the Lightsail example.</p>
+  <h2>Questions before ordering</h2>
+  <details>
+    <summary>Will a 500 Mbps port make the transfer finish in time?</summary>
+    <p>At a sustained 500 Mbps, 20 GB takes about 5 minutes and 20 seconds. The advertised port is an upper limit. If the destination can receive at only 50 Mbps, allow about 53 minutes regardless of the VPS port.</p>
+  </details>
+  <details>
+    <summary>Can I stage a 20 GB file on a 20 GB VPS disk?</summary>
+    <p>Check the actual free space after the operating system, updates and logs. A nominal 20 GB disk leaves less than 20 GB for the file. If the job needs the full archive locally before it sends anything, size the disk for the archive plus system and temporary space.</p>
+  </details>
+  <p><a href="/compare">Compare transfer allowances and port speeds</a> or <a href="/deals/aws-lightsail/">check the Lightsail bundle options</a>.</p>
+</article>
+<section id="guides" aria-labelledby="guides-heading"><h2 id="guides-heading">More buying guides</h2><ul><li><a href="/guides/cheap-windows-vps/">Cheap Windows VPS: What Will the First Year Cost?</a></li><li><a href="/guides/cloud-vps-server-billing/">Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot?</a></li></ul></section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>vpsvector</span>
+      <a href="/methodology">How we compare</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/imprint">Site operator</a>
+      <a href="/prices.json">Download price data (JSON)</a>
+    </div>
+  </footer>
+</body>
+</html>
