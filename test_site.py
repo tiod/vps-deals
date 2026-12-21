@@ -91,6 +91,24 @@ class SiteTests(unittest.TestCase):
             re.findall(r'href="(\?[^"]+)"', presets),
         )
 
+    def test_deal_billing_uses_verified_terms(self):
+        snapshot = json.loads((DIST / "prices.json").read_bytes())
+        annual = next(p for p in snapshot["plans"] if p["id"] == "build-1-12")
+        scala = (DIST / "deals/scalahosting/index.html").read_text(encoding="utf-8")
+        yearly = re.search(r'<article class="deal-plan" id="build-1-12".*?</article>', scala, re.S)[0]
+        self.assertIn("12 months prepaid", yearly)
+        self.assertIn(build.money(annual["monthly_cents"] * 12, annual["currency"]) + " base upfront", yearly)
+        self.assertIn(build.money(annual["renewal_cents"], annual["currency"]) + "/mo", yearly)
+        self.assertIn("Checkout total unverified", yearly)
+        self.assertIn("Public IPv4 unverified", yearly)
+
+        lightsail = (DIST / "deals/aws-lightsail/index.html").read_text(encoding="utf-8")
+        ipv6 = re.search(r'<article class="deal-plan" id="lightsail-v6".*?</article>', lightsail, re.S)[0]
+        self.assertIn("Hourly, up to a monthly cap", ipv6)
+        self.assertIn("<dt>First payment</dt><dd>Unverified", ipv6)
+        self.assertIn("<dt>Renewal price</dt><dd>Unverified</dd>", ipv6)
+        self.assertIn("IPv6 only. No public IPv4.", ipv6)
+
     def test_adsense_seller_record(self):
         publisher = scraper.parse_config(build.CONFIG_PATH)["site"]["adsense_publisher"]
         self.assertEqual((DIST / "ads.txt").read_text(encoding="utf-8"),

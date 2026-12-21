@@ -1,0 +1,27 @@
+<article class="deal-plan" id="$plan_id" aria-labelledby="$plan_id-title">
+  <div class="deal-quote">
+    <div class="deal-rate">
+      <h2 id="$plan_id-title">$plan</h2>
+      <p class="deal-value">$price</p>
+      <p class="deal-rate-label">$rate_label</p>
+    </div>
+    <dl class="deal-terms">
+      <div><dt>Payment cycle</dt><dd>$cycle</dd></div>
+      <div><dt>First payment</dt><dd>$first$first_detail</dd></div>
+      <div><dt>Renewal price</dt><dd>$renewal$renewal_detail</dd></div>
+      <div><dt>IP restrictions</dt><dd>$ip</dd></div>
+    </dl>
+  </div>
+  <div class="deal-links">
+    <details class="deal-specs">
+      <summary>Plan specifications</summary>
+      <dl>
+        <div><dt>RAM</dt><dd>$memory</dd></div>
+        <div><dt>vCPU</dt><dd>$cpu</dd></div>
+        <div><dt>Storage</dt><dd>$disk</dd></div>
+        <div><dt>Traffic / speed</dt><dd>$transfer</dd></div>
+      </dl>
+    </details>
+    <a href="$offer_url"$link_rel aria-label="Official pricing for $plan">Official pricing <span aria-hidden="true">↗</span></a>
+  </div>
+</article>

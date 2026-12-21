@@ -354,6 +354,68 @@ def home_price_summary(featured):
     )
 
 
+def render_deal_plan(plan, guide):
+    currency = plan["currency"]
+    term = plan["term_months"]
+    kind = plan["kind"]
+    priced = plan.get("price") and not is_expired(plan)
+    listed = money(plan["monthly_cents"], currency) if priced else "Unverified"
+    rate_label = "Listed monthly rate"
+    cycle = "Unverified"
+    first = "Unverified"
+    first_note = ""
+    renewal = "Unverified"
+    renewal_note = ""
+
+    if priced:
+        if guide.get("deal_payment_cycle"):
+            cycle = guide["deal_payment_cycle"]
+            rate_label = "Monthly instance cap"
+            first_note = "Depends on usage and other charges."
+        elif kind == "First year" and term == 12:
+            cycle = "12 months prepaid"
+            rate_label = "First-year monthly equivalent"
+            first = money(plan["monthly_cents"] * term, currency) + " base upfront"
+            first_note = "Before tax and add-ons. Checkout total unverified."
+        elif kind == "Monthly" and term == 1:
+            cycle = "Monthly"
+        elif kind == "From":
+            rate_label = "Monthly starting price"
+            first_note = "Confirm the charge at checkout."
+        elif kind == "On demand":
+            cycle = "On demand"
+            rate_label = "Monthly equivalent"
+            first_note = "Depends on usage and other charges."
+        if kind == "Excl. VAT":
+            rate_label += " excl. VAT"
+        if plan.get("renewal_cents"):
+            renewal = money(plan["renewal_cents"], currency) + "/mo"
+            if term == 12:
+                annual = money(plan["renewal_cents"] * term, currency)
+                renewal_note = f"{annual} per year at that rate, before tax."
+        listed += "/mo"
+    elif is_expired(plan):
+        listed = "Expired"
+
+    ip = {
+        "Included": "Public IPv4 included",
+        "IPv6 only": "IPv6 only. No public IPv4.",
+    }.get(plan["ipv4"], "Public IPv4 unverified")
+    fields = {
+        "plan_id": plan["id"], "plan": plan["plan"], "price": listed, "rate_label": rate_label,
+        "cycle": cycle, "first": first, "first_note": first_note, "renewal": renewal,
+        "renewal_note": renewal_note, "ip": ip, "memory": plan["memory"], "cpu": plan["vcpu"],
+        "disk": plan["disk"], "transfer": plan["transfer"], "offer_url": plan["offer_url"],
+    }
+    fields = {name: clean(value) for name, value in fields.items()}
+    rel = ' rel="sponsored nofollow noopener"' if plan["offer_url"] != plan["source_url"] else ""
+    return load_template("deal-plan.html").substitute(
+        fields, link_rel=rel,
+        first_detail=f"<small>{fields['first_note']}</small>" if first_note else "",
+        renewal_detail=f"<small>{fields['renewal_note']}</small>" if renewal_note else "",
+    )
+
+
 def fx_note(snapshot):
     fx = snapshot["eur_usd"]
     return (f'USD unless marked €. Euro prices use <a href="{escape(fx["source"])}">'
@@ -443,6 +505,8 @@ def main():
         stylesheet = ""
         if path == "/compare":
             stylesheet = '/comparison.css'
+        elif path.startswith("/deals/"):
+            stylesheet = '/deal.css'
         elif layout:
             stylesheet = '/reading.css'
         out = load_template("base.html").substitute(
@@ -528,18 +592,15 @@ def main():
         notes = guides[slug]
         fields = {k: clean(v) for k, v in notes.items()}
         note = f'<p>Source checked at {clean(rows[0]["fetched_at"])}.</p>'
-        intro = "Check the provider for current availability."
+        intro = "" if first else "Check the provider for current availability."
+        if notes.get("deal_billing_source"):
+            note += f'<p><a href="{clean(notes["deal_billing_source"])}">Read the provider’s billing rules</a>.</p>'
         if first:
-            price = money(first["monthly_cents"], first["currency"])
-            intro = f"From {price} per month for {first['plan']}. Check the billing terms below."
-            if first["term_months"] == 12:
-                note += (f'<p>The first twelve months cost <strong>{money(12 * first["monthly_cents"])}</strong>. '
-                         f'Another year at renewal costs <strong>{money(12 * first["renewal_cents"])}</strong> before tax.</p>')
             if first.get("spec_source"):
                 note += f'<p><a href="{clean(first["spec_source"])}">Verify the network and IPv4 specification</a> for {clean(first["id"])}.</p>'
             if first["currency"] == "EUR":
                 note += f"<p>{facts}</p>"
-        details = table(rows, snapshot, clean(name) + " pricing", link=False)
+        details = '<div class="deal-plans">' + "".join(render_deal_plan(p, notes) for p in rows) + '</div>'
         details += load_template("deal.html").substitute(fields, provider=guide, name=clean(name), note=note)
         title = f"{name} {site['deal_title']}"
         crumbs = breadcrumb_json_ld([("Home", base + "/"), (name, base + guide), (title, base + detail)])
@@ -598,7 +659,7 @@ def main():
         page(path, title, title, article["answer"], article["description"], content,
              "guide-" + slug, [schema], [], updated=updated, bill=bill, guides=guide_links(slug))
 
-    for asset in ("style.css", "compare.js", "comparison.css", "reading.css", "server-stack.webp"):
+    for asset in ("style.css", "compare.js", "comparison.css", "reading.css", "server-stack.webp", "deal.css"):
         shutil.copyfile(TEMPLATE_DIR / asset, SITE_DIR / asset)
     adsense_publisher = site["adsense_publisher"]
     if not re.fullmatch(r"pub-[0-9]{16}", adsense_publisher):

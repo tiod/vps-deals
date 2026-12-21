@@ -1,0 +1,160 @@
+.deal-plans {
+  display: grid;
+  gap: 16px;
+}
+
+.intro p:empty {
+  display: none;
+}
+
+.deal-plan {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.deal-quote {
+  display: grid;
+  grid-template-columns: minmax(155px, .95fr) minmax(0, 3fr);
+}
+
+.deal-rate {
+  padding: 18px 20px;
+  border-radius: 13px 0 0;
+  background: var(--tint);
+}
+
+.deal-rate h2 {
+  font-size: 1.15rem;
+  letter-spacing: -.015em;
+}
+
+.deal-value {
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: clamp(1.35rem, 3.1vw, 1.9rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 740;
+  line-height: 1.15;
+}
+
+.deal-rate-label {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.4;
+}
+
+.deal-terms, .deal-specs dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding: 16px 20px;
+}
+
+.deal-plan dt {
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.35;
+}
+
+.deal-plan dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+  font-weight: 640;
+  line-height: 1.4;
+}
+
+.deal-plan small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.deal-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 12px;
+  padding: 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.deal-links a, .deal-specs summary {
+  align-content: center;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.deal-links a {
+  text-underline-offset: 3px;
+}
+
+.deal-specs {
+  contain: layout paint;
+}
+
+.deal-specs summary {
+  padding-inline: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.deal-specs summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.deal-specs dl {
+  padding: 6px 4px 16px;
+}
+
+@media (max-width: 640px) {
+  .intro {
+    margin-block: 18px 14px;
+  }
+
+  .intro h1 {
+    font-size: clamp(1.7rem, 7.8vw, 2rem);
+    letter-spacing: -.035em;
+  }
+
+  .deal-quote {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .deal-rate {
+    border-radius: 13px 13px 0 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 5px 12px;
+  }
+
+  .deal-rate h2 {
+    grid-column: 1 / -1;
+  }
+
+  .deal-rate .deal-value, .deal-rate .deal-rate-label {
+    margin-top: 0;
+  }
+
+  .deal-rate, .deal-terms {
+    padding: 14px;
+  }
+
+  .deal-terms, .deal-specs dl {
+    gap: 12px;
+  }
+
+  .deal-links {
+    padding-inline: 10px 14px;
+  }
+}

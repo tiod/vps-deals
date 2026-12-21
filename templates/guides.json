@@ -1,6 +1,8 @@
 {
   "aws-lightsail": {
     "summary": "Choose between IPv6-only and public IPv4 bundles for a Linux server.",
+    "deal_payment_cycle": "Hourly, up to a monthly cap",
+    "deal_billing_source": "https://aws.amazon.com/lightsail/faq/",
     "question": "Which address type do you need?",
     "guide": "An IPv6-only server works for a private worker that talks to IPv6 services. For a public site, check whether visitors, monitoring tools and third-party APIs can reach it. Pick a public IPv4 bundle if they cannot.",
     "billing": "Lightsail bundles include a transfer allowance. Check the region before choosing a plan because AWS halves the listed allowance in some locations.",
@@ -22,6 +24,8 @@
   },
   "hetzner": {
     "summary": "Check how a Helsinki cloud server’s location, primary IP and VAT affect the bill.",
+    "deal_payment_cycle": "Hourly, up to a monthly cap",
+    "deal_billing_source": "https://www.hetzner.com/cloud/regular-performance/",
     "question": "Why does the location matter?",
     "guide": "The CPX02 price here uses HEL1 in Helsinki. Compare it with the data center closest to your users. The same server family can carry different prices and transfer allowances across regions.",
     "billing": "Hetzner bills for the life of the server up to a monthly cap. Delete the instance when you finish using it. The listed euro price excludes VAT and uses the public IPv4 option.",
