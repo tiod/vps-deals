@@ -58,7 +58,7 @@
     "keyword": "vps server",
     "title": "VPS Server Disk Sizing for Seven Days of Logs",
     "description": "Calculate disk space from your log growth rate. Compare a 25 GiB VPS with a 40 GB VPS after allowing for the operating system and free space.",
-    "answer": "At 2 MiB of stored logs per minute, seven days needs 19.7 GiB for logs alone. With 6 GiB already used and 4 GiB kept free, budget at least 29.7 GiB of usable disk.",
+    "answer": "At 2 MiB per minute, seven days of stored logs take 19.7 GiB. Add 6 GiB of existing use and a 4 GiB reserve to budget 29.7 GiB of usable disk.",
     "breakdown": {
       "caption": "Seven-day disk budget",
       "items": [
