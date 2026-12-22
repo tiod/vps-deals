@@ -1,0 +1,25 @@
+<article class="reading article" aria-labelledby="log-budget">
+  <h2 id="log-budget">Start with the measured rate on disk</h2>
+  <p>For this example, assume an application adds 2 MiB of stored logs each minute, after the logger's own compression. Multiply 2 by 1,440 minutes per day and seven days, then divide by 1,024 to get 19.6875 GiB. Adding 6 GiB of existing use and a 4 GiB free-space reserve brings the required usable capacity to 29.6875 GiB. The reserve is an input to this example. Set yours by how much room your updates and temporary files need.</p>
+  <p>If traffic doubles the stored log rate for one full day, six normal days and one double-volume day use 22.5 GiB for logs. The same disk budget rises to 32.5 GiB. For a short spike, multiply the extra rate by the number of minutes it lasts. For example, an additional 6 MiB per minute for two hours adds 720 MiB, or about 0.70 GiB, to the weekly budget.</p>
+  <figure>
+    <a href="/vps-log-retention-budget.webp" aria-label="View the full-size seven-day log storage chart">
+      <img src="/vps-log-retention-budget.webp" width="1200" height="740" alt="Seven-day example requires 29.7 GiB usable. DigitalOcean lists 25 GiB. OVHcloud lists 40 decimal GB, about 37.3 GiB of nominal capacity." fetchpriority="high">
+    </a>
+    <figcaption>Compute the requirement in one unit before comparing it with advertised capacity. Formatted usable space can be smaller.</figcaption>
+  </figure>
+  <h2>Check two publicly listed disks</h2>
+  <p>DigitalOcean lists 25 GiB of disk on its 1 GiB Basic Regular plan. OVHcloud lists 40 GB on the U.S. VPS-1. Convert 40 decimal GB to about 37.25 GiB by dividing 40 billion bytes by 1,073,741,824. These figures use each provider's <a href="https://www.digitalocean.com/pricing/droplets">Droplet specifications</a> and <a href="https://us.ovhcloud.com/vps/">VPS-1 specifications</a>.</p>
+  <p>Even if you could use all 25 GiB, subtracting the 6 GiB already used and the 4 GiB reserve leaves 15 GiB for logs. At 2.8125 GiB per day, that covers about 5.33 days. The 40 GB disk leaves about 27.25 GiB on paper, room for about 9.69 days at the same rate. Check actual free space on the log filesystem after setup. A separate partition, reserved space, or queued backups can change the result.</p>
+  <p>If the 25 GiB option is the budget limit, solve for the rate instead. The ideal 15 GiB available for logs divided by 10,080 minutes gives about 1.52 MiB per minute for seven days. At 1 MiB per minute, a week uses 9.84 GiB and leaves about 5.16 GiB of the log budget unused. Check whether filtering noisy events or storing logs remotely fits your retention needs before changing collection.</p>
+  <h2>Questions about measuring retention</h2>
+  <details>
+    <summary>Can I use the journal's current size as the daily growth rate?</summary>
+    <p><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html">systemd documents</a> that <code>journalctl --disk-usage</code> includes active and archived journal files. Measure their growth over a representative period and check for rotation during that period. Once the journal is rotating at its cap, the total size can stay flat while new entries replace older ones.</p>
+  </details>
+  <details>
+    <summary>Does setting a journal size limit guarantee seven days?</summary>
+    <p>The <a href="https://freedesktop.org/software/systemd/man/latest/journald%40.conf.html">journald settings</a> apply both a maximum and a free-space limit. Other logs and data on the filesystem can reduce available room further. Check the timestamp of the oldest retained entry after a busy day to see how much history is actually available.</p>
+  </details>
+  <p><a href="/compare">Compare the storage listed on VPS plans</a> to check other capacities.</p>
+</article>

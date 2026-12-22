@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPS Server Disk Sizing for Seven Days of Logs | vpsvector</title>
+  <meta name="description" content="Calculate disk space from your log growth rate. Compare a 25 GiB VPS with a 40 GB VPS after allowing for the operating system and free space.">
+  <link rel="canonical" href="https://vpsvector.com/guides/vps-server-disk-log-retention/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="vpsvector">
+  <meta property="og:title" content="VPS Server Disk Sizing for Seven Days of Logs | vpsvector">
+  <meta property="og:description" content="Calculate disk space from your log growth rate. Compare a 25 GiB VPS with a 40 GB VPS after allowing for the operating system and free space.">
+  <meta property="og:url" content="https://vpsvector.com/guides/vps-server-disk-log-retention/">
+  <meta property="og:image" content="https://vpsvector.com/og/guide-vps-server-disk-log-retention.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VPS Server Disk Sizing for Seven Days of Logs | vpsvector">
+  <meta name="twitter:description" content="Calculate disk space from your log growth rate. Compare a 25 GiB VPS with a 40 GB VPS after allowing for the operating system and free space.">
+  <meta name="twitter:image" content="https://vpsvector.com/og/guide-vps-server-disk-log-retention.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/reading.css">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "VPS Server Disk Sizing for Seven Days of Logs", "url": "https://vpsvector.com/guides/vps-server-disk-log-retention/", "description": "Calculate disk space from your log growth rate. Compare a 25 GiB VPS with a 40 GB VPS after allowing for the operating system and free space.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "vpsvector", "url": "https://vpsvector.com/"}}</script>
+</head>
+<body class="story">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="vpsvector home">
+        <svg width="34" height="33" viewBox="0 0 34 33" fill="currentColor" aria-hidden="true">
+          <path d="M0 3h8l9 17 4-8h8L17 33Z"/><path fill="#19a979" d="M15 3h18l-3.3 6H18Z"/>
+        </svg>vpsvector
+      </a>
+      <nav aria-label="Primary">
+        <a href="/">Cheap VPS</a>
+        <a href="#guides">Guides</a>
+        <a href="/compare">Compare</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+
+    <div class="intro">
+      <div><h1>VPS Server Disk Sizing for Seven Days of Logs</h1><p>At 2 MiB of stored logs per minute, seven days needs 19.7 GiB for logs alone. With 6 GiB already used and 4 GiB kept free, budget at least 29.7 GiB of usable disk.</p></div>
+      <div class="verified"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg> Updated <time datetime="2026-12-22">Dec 22, 2026</time></div>
+      <div class="bill"><p>Seven-day disk budget</p><dl><div><dt>Logs</dt><dd>19.7 GiB</dd></div><div><dt>Existing use + free space</dt><dd>10 GiB</dd></div><div><dt>Usable disk needed</dt><dd>29.7 GiB</dd></div></dl></div>
+    </div>
+    <article class="reading article" aria-labelledby="log-budget">
+  <h2 id="log-budget">Start with the measured rate on disk</h2>
+  <p>For this example, assume an application adds 2 MiB of stored logs each minute, after the logger's own compression. Multiply 2 by 1,440 minutes per day and seven days, then divide by 1,024 to get 19.6875 GiB. Adding 6 GiB of existing use and a 4 GiB free-space reserve brings the required usable capacity to 29.6875 GiB. The reserve is an input to this example. Set yours by how much room your updates and temporary files need.</p>
+  <p>If traffic doubles the stored log rate for one full day, six normal days and one double-volume day use 22.5 GiB for logs. The same disk budget rises to 32.5 GiB. For a short spike, multiply the extra rate by the number of minutes it lasts. For example, an additional 6 MiB per minute for two hours adds 720 MiB, or about 0.70 GiB, to the weekly budget.</p>
+  <figure>
+    <a href="/vps-log-retention-budget.webp" aria-label="View the full-size seven-day log storage chart">
+      <img src="/vps-log-retention-budget.webp" width="1200" height="740" alt="Seven-day example requires 29.7 GiB usable. DigitalOcean lists 25 GiB. OVHcloud lists 40 decimal GB, about 37.3 GiB of nominal capacity." fetchpriority="high">
+    </a>
+    <figcaption>Compute the requirement in one unit before comparing it with advertised capacity. Formatted usable space can be smaller.</figcaption>
+  </figure>
+  <h2>Check two publicly listed disks</h2>
+  <p>DigitalOcean lists 25 GiB of disk on its 1 GiB Basic Regular plan. OVHcloud lists 40 GB on the U.S. VPS-1. Convert 40 decimal GB to about 37.25 GiB by dividing 40 billion bytes by 1,073,741,824. These figures use each provider's <a href="https://www.digitalocean.com/pricing/droplets">Droplet specifications</a> and <a href="https://us.ovhcloud.com/vps/">VPS-1 specifications</a>.</p>
+  <p>Even if you could use all 25 GiB, subtracting the 6 GiB already used and the 4 GiB reserve leaves 15 GiB for logs. At 2.8125 GiB per day, that covers about 5.33 days. The 40 GB disk leaves about 27.25 GiB on paper, room for about 9.69 days at the same rate. Check actual free space on the log filesystem after setup. A separate partition, reserved space, or queued backups can change the result.</p>
+  <p>If the 25 GiB option is the budget limit, solve for the rate instead. The ideal 15 GiB available for logs divided by 10,080 minutes gives about 1.52 MiB per minute for seven days. At 1 MiB per minute, a week uses 9.84 GiB and leaves about 5.16 GiB of the log budget unused. Check whether filtering noisy events or storing logs remotely fits your retention needs before changing collection.</p>
+  <h2>Questions about measuring retention</h2>
+  <details>
+    <summary>Can I use the journal's current size as the daily growth rate?</summary>
+    <p><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html">systemd documents</a> that <code>journalctl --disk-usage</code> includes active and archived journal files. Measure their growth over a representative period and check for rotation during that period. Once the journal is rotating at its cap, the total size can stay flat while new entries replace older ones.</p>
+  </details>
+  <details>
+    <summary>Does setting a journal size limit guarantee seven days?</summary>
+    <p>The <a href="https://freedesktop.org/software/systemd/man/latest/journald%40.conf.html">journald settings</a> apply both a maximum and a free-space limit. Other logs and data on the filesystem can reduce available room further. Check the timestamp of the oldest retained entry after a busy day to see how much history is actually available.</p>
+  </details>
+  <p><a href="/compare">Compare the storage listed on VPS plans</a> to check other capacities.</p>
+</article>
+<section id="guides" aria-labelledby="guides-heading"><h2 id="guides-heading">More buying guides</h2><ul><li><a href="/guides/cheap-vps-server-file-transfer/">Cheap VPS Server for File Transfers: Can 20 GB Fit in 30 Minutes?</a></li><li><a href="/guides/cheap-windows-vps/">Cheap Windows VPS: What Will the First Year Cost?</a></li><li><a href="/guides/cloud-vps-server-billing/">Cloud VPS Server Billing: Power Off, Delete, or Keep a Snapshot?</a></li></ul></section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content">
+      <span>vpsvector</span>
+      <a href="/methodology">How we compare</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/imprint">Site operator</a>
+      <a href="/prices.json">Download price data (JSON)</a>
+    </div>
+  </footer>
+</body>
+</html>
